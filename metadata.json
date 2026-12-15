@@ -1,0 +1,6 @@
+{
+  "name": "GIB — Castanha de Caju Massinga",
+  "description": "Plataforma de produção, compra, venda e exportação de castanha de caju em Massinga, Moçambique. Cotações em tempo real, meteorologia agrícola e gestão financeira.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

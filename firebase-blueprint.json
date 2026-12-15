@@ -1,0 +1,258 @@
+{
+  "entities": {
+    "Product": {
+      "title": "Product",
+      "description": "Cashew nut product sold or bought by GIB in Massinga.",
+      "type": "object",
+      "properties": {
+        "code": { "type": "string", "minLength": 2, "maxLength": 24, "pattern": "^[A-Z0-9\\-]+$" },
+        "namePt": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "nameEn": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "nameFr": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "category": { "type": "string", "enum": ["raw", "kernel", "roasted", "byproduct"] },
+        "descPt": { "type": "string", "minLength": 5, "maxLength": 600 },
+        "descEn": { "type": "string", "minLength": 5, "maxLength": 600 },
+        "descFr": { "type": "string", "minLength": 5, "maxLength": 600 },
+        "origin": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "gradeSpec": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "buyPriceMzn": { "type": "number" },
+        "sellPriceMzn": { "type": "number" },
+        "sellPriceUsd": { "type": "number" },
+        "unit": { "type": "string", "minLength": 1, "maxLength": 32 },
+        "minOrderKg": { "type": "number" },
+        "stockKg": { "type": "number" },
+        "imageUrl": { "type": "string", "minLength": 1, "maxLength": 300 },
+        "active": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "code", "namePt", "nameEn", "nameFr", "category",
+        "descPt", "descEn", "descFr", "origin", "gradeSpec",
+        "buyPriceMzn", "sellPriceMzn", "sellPriceUsd", "unit",
+        "minOrderKg", "stockKg", "imageUrl", "active", "updatedAt"
+      ]
+    },
+    "MarketPrice": {
+      "title": "MarketPrice",
+      "description": "National and international cashew buy/sell benchmark quote.",
+      "type": "object",
+      "properties": {
+        "marketName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "scope": { "type": "string", "enum": ["national", "international"] },
+        "country": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "grade": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "buyPriceUsdPerKg": { "type": "number" },
+        "sellPriceUsdPerKg": { "type": "number" },
+        "changePct24h": { "type": "number" },
+        "incoterm": { "type": "string", "minLength": 2, "maxLength": 24 },
+        "active": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "marketName", "scope", "country", "grade",
+        "buyPriceUsdPerKg", "sellPriceUsdPerKg", "changePct24h",
+        "incoterm", "active", "updatedAt"
+      ]
+    },
+    "FarmerAlert": {
+      "title": "FarmerAlert",
+      "description": "Agricultural meteorology, drying, and season alert for Massinga growers.",
+      "type": "object",
+      "properties": {
+        "titlePt": { "type": "string", "minLength": 3, "maxLength": 140 },
+        "titleEn": { "type": "string", "minLength": 3, "maxLength": 140 },
+        "titleFr": { "type": "string", "minLength": 3, "maxLength": 140 },
+        "bodyPt": { "type": "string", "minLength": 5, "maxLength": 800 },
+        "bodyEn": { "type": "string", "minLength": 5, "maxLength": 800 },
+        "bodyFr": { "type": "string", "minLength": 5, "maxLength": 800 },
+        "severity": { "type": "string", "enum": ["info", "warning", "urgent"] },
+        "zone": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "seasonPhase": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "titlePt", "titleEn", "titleFr", "bodyPt", "bodyEn", "bodyFr",
+        "severity", "zone", "seasonPhase", "active", "createdAt", "updatedAt"
+      ]
+    },
+    "SiteSettings": {
+      "title": "SiteSettings",
+      "description": "Public company narrative, contact details, and FX reference rates.",
+      "type": "object",
+      "properties": {
+        "companyName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "projectLead": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "location": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "whatsapp": { "type": "string", "minLength": 6, "maxLength": 32 },
+        "email": { "type": "string", "minLength": 5, "maxLength": 120 },
+        "copyright": { "type": "string", "minLength": 4, "maxLength": 120 },
+        "storyPt": { "type": "string", "minLength": 10, "maxLength": 2000 },
+        "storyEn": { "type": "string", "minLength": 10, "maxLength": 2000 },
+        "storyFr": { "type": "string", "minLength": 10, "maxLength": 2000 },
+        "fxUsdToMzn": { "type": "number" },
+        "fxEurToMzn": { "type": "number" },
+        "fxZarToMzn": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "companyName", "projectLead", "location", "whatsapp", "email", "copyright",
+        "storyPt", "storyEn", "storyFr", "fxUsdToMzn", "fxEurToMzn", "fxZarToMzn", "updatedAt"
+      ]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Buy or sell cashew order submitted by a buyer, producer, or admin.",
+      "type": "object",
+      "properties": {
+        "orderNumber": { "type": "string", "minLength": 4, "maxLength": 32 },
+        "ownerId": { "type": "string", "minLength": 3, "maxLength": 128 },
+        "orderType": { "type": "string", "enum": ["buy_from_gib", "sell_to_gib"] },
+        "customerName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "customerCompany": { "type": "string", "maxLength": 120 },
+        "customerPhone": { "type": "string", "minLength": 6, "maxLength": 40 },
+        "customerEmail": { "type": "string", "minLength": 5, "maxLength": 120 },
+        "destinationMarket": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "productCode": { "type": "string", "minLength": 2, "maxLength": 24 },
+        "productName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "quantityKg": { "type": "number" },
+        "unitPriceMzn": { "type": "number" },
+        "totalMzn": { "type": "number" },
+        "currency": { "type": "string", "enum": ["MZN", "USD", "EUR", "ZAR"] },
+        "status": { "type": "string", "enum": ["pending", "reviewing", "confirmed", "shipped", "completed", "cancelled"] },
+        "notes": { "type": "string", "maxLength": 600 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "orderNumber", "ownerId", "orderType", "customerName", "customerCompany",
+        "customerPhone", "customerEmail", "destinationMarket", "productCode",
+        "productName", "quantityKg", "unitPriceMzn", "totalMzn", "currency",
+        "status", "notes", "createdAt", "updatedAt"
+      ]
+    },
+    "Quote": {
+      "title": "Quote",
+      "description": "Commercial quotation request for cashew lots.",
+      "type": "object",
+      "properties": {
+        "quoteNumber": { "type": "string", "minLength": 4, "maxLength": 32 },
+        "ownerId": { "type": "string", "minLength": 3, "maxLength": 128 },
+        "requesterName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "requesterEmail": { "type": "string", "minLength": 5, "maxLength": 120 },
+        "requesterPhone": { "type": "string", "minLength": 6, "maxLength": 40 },
+        "market": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "grade": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "quantityKg": { "type": "number" },
+        "incoterm": { "type": "string", "enum": ["EXW Massinga", "FOB Maputo", "FOB Nacala", "CIF", "Local"] },
+        "offeredPriceUsd": { "type": "number" },
+        "status": { "type": "string", "enum": ["pending", "quoted", "accepted", "rejected"] },
+        "notes": { "type": "string", "maxLength": 600 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "quoteNumber", "ownerId", "requesterName", "requesterEmail", "requesterPhone",
+        "market", "grade", "quantityKg", "incoterm", "offeredPriceUsd",
+        "status", "notes", "createdAt", "updatedAt"
+      ]
+    },
+    "ContactMessage": {
+      "title": "ContactMessage",
+      "description": "General contact inquiry sent to GIB / Senhor Gil.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 3, "maxLength": 128 },
+        "name": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "email": { "type": "string", "minLength": 5, "maxLength": 120 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "subject": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "message": { "type": "string", "minLength": 5, "maxLength": 1200 },
+        "status": { "type": "string", "enum": ["new", "read", "replied"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId", "name", "email", "phone", "subject",
+        "message", "status", "createdAt", "updatedAt"
+      ]
+    },
+    "FinancialRecord": {
+      "title": "FinancialRecord",
+      "description": "Detailed financial transaction ledger entry for GIB performance reports.",
+      "type": "object",
+      "properties": {
+        "reference": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "periodMonth": { "type": "string", "minLength": 7, "maxLength": 7, "pattern": "^[0-9]{4}-[0-9]{2}$" },
+        "txType": { "type": "string", "enum": ["sale_export", "sale_national", "purchase_farmer", "processing_cost", "logistics_cost"] },
+        "partner": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "market": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "grade": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "volumeKg": { "type": "number" },
+        "revenueMzn": { "type": "number" },
+        "costMzn": { "type": "number" },
+        "marginMzn": { "type": "number" },
+        "fxRateUsd": { "type": "number" },
+        "status": { "type": "string", "enum": ["settled", "pending"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "reference", "periodMonth", "txType", "partner", "market",
+        "grade", "volumeKg", "revenueMzn", "costMzn", "marginMzn",
+        "fxRateUsd", "status", "createdAt", "updatedAt"
+      ]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized GIB platform administrator record.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "minLength": 5, "maxLength": 120 },
+        "displayName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "role": { "type": "string", "enum": ["admin"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "displayName", "role", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Publicly readable GIB cashew product catalog; admin-managed writes."
+    },
+    "/market_prices/{priceId}": {
+      "schema": { "$ref": "#/entities/MarketPrice" },
+      "description": "Publicly readable national and international cashew market benchmark quotes; admin-managed writes."
+    },
+    "/farmer_alerts/{alertId}": {
+      "schema": { "$ref": "#/entities/FarmerAlert" },
+      "description": "Publicly readable agricultural meteorology and harvest alerts for Massinga farmers; admin-managed writes."
+    },
+    "/site_settings/{settingId}": {
+      "schema": { "$ref": "#/entities/SiteSettings" },
+      "description": "Publicly readable company story, contact details, and FX reference rates; admin-managed writes."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Cashew purchase and sale orders with PII protection (owner or admin read, admin status workflow)."
+    },
+    "/quotes/{quoteId}": {
+      "schema": { "$ref": "#/entities/Quote" },
+      "description": "Commercial quotation requests with PII protection (owner or admin read, admin quote pricing)."
+    },
+    "/contact_messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ContactMessage" },
+      "description": "Contact form inquiries with PII protection (owner or admin read)."
+    },
+    "/financial_records/{recordId}": {
+      "schema": { "$ref": "#/entities/FinancialRecord" },
+      "description": "Internal financial performance ledger strictly restricted to verified admins."
+    },
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Admin role directory strictly gated to verified admins."
+    }
+  }
+}

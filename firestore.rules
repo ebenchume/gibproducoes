@@ -1,0 +1,409 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isOwner(uid) {
+      return isSignedIn() && request.auth.uid == uid;
+    }
+
+    function isAdmin() {
+      return isVerifiedUser() && (
+        request.auth.token.email == 'ebenchume@gmail.com' ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isStr(val, minLen, maxLen) {
+      return val is string && val.size() >= minLen && val.size() <= maxLen;
+    }
+
+    function isNum(val, minVal, maxVal) {
+      return (val is int || val is float) && val >= minVal && val <= maxVal;
+    }
+
+    function isValidProduct(data) {
+      return data.keys().hasAll([
+        'code', 'namePt', 'nameEn', 'nameFr', 'category',
+        'descPt', 'descEn', 'descFr', 'origin', 'gradeSpec',
+        'buyPriceMzn', 'sellPriceMzn', 'sellPriceUsd', 'unit',
+        'minOrderKg', 'stockKg', 'imageUrl', 'active', 'updatedAt'
+      ])
+      && data.keys().hasOnly([
+        'code', 'namePt', 'nameEn', 'nameFr', 'category',
+        'descPt', 'descEn', 'descFr', 'origin', 'gradeSpec',
+        'buyPriceMzn', 'sellPriceMzn', 'sellPriceUsd', 'unit',
+        'minOrderKg', 'stockKg', 'imageUrl', 'active', 'updatedAt'
+      ])
+      && isStr(data.code, 2, 24)
+      && data.code.matches('^[A-Z0-9\\-]+$')
+      && isStr(data.namePt, 2, 120)
+      && isStr(data.nameEn, 2, 120)
+      && isStr(data.nameFr, 2, 120)
+      && data.category in ['raw', 'kernel', 'roasted', 'byproduct']
+      && isStr(data.descPt, 5, 600)
+      && isStr(data.descEn, 5, 600)
+      && isStr(data.descFr, 5, 600)
+      && isStr(data.origin, 2, 100)
+      && isStr(data.gradeSpec, 2, 120)
+      && isNum(data.buyPriceMzn, 0, 1000000)
+      && isNum(data.sellPriceMzn, 0, 1000000)
+      && isNum(data.sellPriceUsd, 0, 50000)
+      && isStr(data.unit, 1, 32)
+      && isNum(data.minOrderKg, 1, 1000000)
+      && isNum(data.stockKg, 0, 10000000)
+      && isStr(data.imageUrl, 1, 300)
+      && data.active is bool
+      && data.updatedAt == request.time;
+    }
+
+    function isValidMarketPrice(data) {
+      return data.keys().hasAll([
+        'marketName', 'scope', 'country', 'grade',
+        'buyPriceUsdPerKg', 'sellPriceUsdPerKg', 'changePct24h',
+        'incoterm', 'active', 'updatedAt'
+      ])
+      && data.keys().hasOnly([
+        'marketName', 'scope', 'country', 'grade',
+        'buyPriceUsdPerKg', 'sellPriceUsdPerKg', 'changePct24h',
+        'incoterm', 'active', 'updatedAt'
+      ])
+      && isStr(data.marketName, 2, 80)
+      && data.scope in ['national', 'international']
+      && isStr(data.country, 2, 60)
+      && isStr(data.grade, 2, 40)
+      && isNum(data.buyPriceUsdPerKg, 0, 500)
+      && isNum(data.sellPriceUsdPerKg, 0, 500)
+      && isNum(data.changePct24h, -100, 100)
+      && isStr(data.incoterm, 2, 24)
+      && data.active is bool
+      && data.updatedAt == request.time;
+    }
+
+    function isValidFarmerAlert(data) {
+      return data.keys().hasAll([
+        'titlePt', 'titleEn', 'titleFr', 'bodyPt', 'bodyEn', 'bodyFr',
+        'severity', 'zone', 'seasonPhase', 'active', 'createdAt', 'updatedAt'
+      ])
+      && data.keys().hasOnly([
+        'titlePt', 'titleEn', 'titleFr', 'bodyPt', 'bodyEn', 'bodyFr',
+        'severity', 'zone', 'seasonPhase', 'active', 'createdAt', 'updatedAt'
+      ])
+      && isStr(data.titlePt, 3, 140)
+      && isStr(data.titleEn, 3, 140)
+      && isStr(data.titleFr, 3, 140)
+      && isStr(data.bodyPt, 5, 800)
+      && isStr(data.bodyEn, 5, 800)
+      && isStr(data.bodyFr, 5, 800)
+      && data.severity in ['info', 'warning', 'urgent']
+      && isStr(data.zone, 2, 80)
+      && isStr(data.seasonPhase, 2, 60)
+      && data.active is bool
+      && data.createdAt is timestamp
+      && data.updatedAt == request.time;
+    }
+
+    function isValidSiteSettings(data) {
+      return data.keys().hasAll([
+        'companyName', 'projectLead', 'location', 'whatsapp', 'email', 'copyright',
+        'storyPt', 'storyEn', 'storyFr', 'fxUsdToMzn', 'fxEurToMzn', 'fxZarToMzn', 'updatedAt'
+      ])
+      && data.keys().hasOnly([
+        'companyName', 'projectLead', 'location', 'whatsapp', 'email', 'copyright',
+        'storyPt', 'storyEn', 'storyFr', 'fxUsdToMzn', 'fxEurToMzn', 'fxZarToMzn', 'updatedAt'
+      ])
+      && isStr(data.companyName, 2, 80)
+      && isStr(data.projectLead, 2, 80)
+      && isStr(data.location, 2, 120)
+      && isStr(data.whatsapp, 6, 32)
+      && isStr(data.email, 5, 120)
+      && isStr(data.copyright, 4, 120)
+      && isStr(data.storyPt, 10, 2000)
+      && isStr(data.storyEn, 10, 2000)
+      && isStr(data.storyFr, 10, 2000)
+      && isNum(data.fxUsdToMzn, 1, 1000)
+      && isNum(data.fxEurToMzn, 1, 1000)
+      && isNum(data.fxZarToMzn, 0.1, 1000)
+      && data.updatedAt == request.time;
+    }
+
+    function isValidOrder(data) {
+      return data.keys().hasAll([
+        'orderNumber', 'ownerId', 'orderType', 'customerName', 'customerCompany',
+        'customerPhone', 'customerEmail', 'destinationMarket', 'productCode',
+        'productName', 'quantityKg', 'unitPriceMzn', 'totalMzn', 'currency',
+        'status', 'notes', 'createdAt', 'updatedAt'
+      ])
+      && data.keys().hasOnly([
+        'orderNumber', 'ownerId', 'orderType', 'customerName', 'customerCompany',
+        'customerPhone', 'customerEmail', 'destinationMarket', 'productCode',
+        'productName', 'quantityKg', 'unitPriceMzn', 'totalMzn', 'currency',
+        'status', 'notes', 'createdAt', 'updatedAt'
+      ])
+      && isStr(data.orderNumber, 4, 32)
+      && isStr(data.ownerId, 3, 128)
+      && data.orderType in ['buy_from_gib', 'sell_to_gib']
+      && isStr(data.customerName, 2, 120)
+      && isStr(data.customerCompany, 0, 120)
+      && isStr(data.customerPhone, 6, 40)
+      && isStr(data.customerEmail, 5, 120)
+      && isStr(data.destinationMarket, 2, 100)
+      && isStr(data.productCode, 2, 24)
+      && isStr(data.productName, 2, 120)
+      && isNum(data.quantityKg, 1, 10000000)
+      && isNum(data.unitPriceMzn, 0, 1000000)
+      && isNum(data.totalMzn, 0, 10000000000)
+      && data.currency in ['MZN', 'USD', 'EUR', 'ZAR']
+      && data.status in ['pending', 'reviewing', 'confirmed', 'shipped', 'completed', 'cancelled']
+      && isStr(data.notes, 0, 600)
+      && data.createdAt is timestamp
+      && data.updatedAt == request.time;
+    }
+
+    function isValidQuote(data) {
+      return data.keys().hasAll([
+        'quoteNumber', 'ownerId', 'requesterName', 'requesterEmail', 'requesterPhone',
+        'market', 'grade', 'quantityKg', 'incoterm', 'offeredPriceUsd',
+        'status', 'notes', 'createdAt', 'updatedAt'
+      ])
+      && data.keys().hasOnly([
+        'quoteNumber', 'ownerId', 'requesterName', 'requesterEmail', 'requesterPhone',
+        'market', 'grade', 'quantityKg', 'incoterm', 'offeredPriceUsd',
+        'status', 'notes', 'createdAt', 'updatedAt'
+      ])
+      && isStr(data.quoteNumber, 4, 32)
+      && isStr(data.ownerId, 3, 128)
+      && isStr(data.requesterName, 2, 120)
+      && isStr(data.requesterEmail, 5, 120)
+      && isStr(data.requesterPhone, 6, 40)
+      && isStr(data.market, 2, 100)
+      && isStr(data.grade, 2, 60)
+      && isNum(data.quantityKg, 1, 10000000)
+      && data.incoterm in ['EXW Massinga', 'FOB Maputo', 'FOB Nacala', 'CIF', 'Local']
+      && isNum(data.offeredPriceUsd, 0, 10000000)
+      && data.status in ['pending', 'quoted', 'accepted', 'rejected']
+      && isStr(data.notes, 0, 600)
+      && data.createdAt is timestamp
+      && data.updatedAt == request.time;
+    }
+
+    function isValidContactMessage(data) {
+      return data.keys().hasAll([
+        'ownerId', 'name', 'email', 'phone', 'subject',
+        'message', 'status', 'createdAt', 'updatedAt'
+      ])
+      && data.keys().hasOnly([
+        'ownerId', 'name', 'email', 'phone', 'subject',
+        'message', 'status', 'createdAt', 'updatedAt'
+      ])
+      && isStr(data.ownerId, 3, 128)
+      && isStr(data.name, 2, 120)
+      && isStr(data.email, 5, 120)
+      && isStr(data.phone, 0, 40)
+      && isStr(data.subject, 2, 140)
+      && isStr(data.message, 5, 1200)
+      && data.status in ['new', 'read', 'replied']
+      && data.createdAt is timestamp
+      && data.updatedAt == request.time;
+    }
+
+    function isValidFinancialRecord(data) {
+      return data.keys().hasAll([
+        'reference', 'periodMonth', 'txType', 'partner', 'market',
+        'grade', 'volumeKg', 'revenueMzn', 'costMzn', 'marginMzn',
+        'fxRateUsd', 'status', 'createdAt', 'updatedAt'
+      ])
+      && data.keys().hasOnly([
+        'reference', 'periodMonth', 'txType', 'partner', 'market',
+        'grade', 'volumeKg', 'revenueMzn', 'costMzn', 'marginMzn',
+        'fxRateUsd', 'status', 'createdAt', 'updatedAt'
+      ])
+      && isStr(data.reference, 2, 40)
+      && isStr(data.periodMonth, 7, 7)
+      && data.periodMonth.matches('^[0-9]{4}-[0-9]{2}$')
+      && data.txType in ['sale_export', 'sale_national', 'purchase_farmer', 'processing_cost', 'logistics_cost']
+      && isStr(data.partner, 2, 120)
+      && isStr(data.market, 2, 80)
+      && isStr(data.grade, 2, 40)
+      && isNum(data.volumeKg, 0, 10000000)
+      && isNum(data.revenueMzn, 0, 10000000000)
+      && isNum(data.costMzn, 0, 10000000000)
+      && isNum(data.marginMzn, -10000000000, 10000000000)
+      && isNum(data.fxRateUsd, 1, 1000)
+      && data.status in ['settled', 'pending']
+      && data.createdAt is timestamp
+      && data.updatedAt == request.time;
+    }
+
+    function isValidAdminUser(data) {
+      return data.keys().hasAll(['email', 'displayName', 'role', 'createdAt'])
+      && data.keys().hasOnly(['email', 'displayName', 'role', 'createdAt'])
+      && isStr(data.email, 5, 120)
+      && isStr(data.displayName, 2, 100)
+      && data.role == 'admin'
+      && data.createdAt == request.time;
+    }
+
+    match /products/{productId} {
+      allow get: if isValidId(productId);
+      allow list: if true;
+      allow create: if isValidId(productId) && isAdmin() && isValidProduct(incoming());
+      allow update: if isValidId(productId) && isAdmin() && isValidProduct(incoming())
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'code', 'namePt', 'nameEn', 'nameFr', 'category',
+          'descPt', 'descEn', 'descFr', 'origin', 'gradeSpec',
+          'buyPriceMzn', 'sellPriceMzn', 'sellPriceUsd', 'unit',
+          'minOrderKg', 'stockKg', 'imageUrl', 'active', 'updatedAt'
+        ]);
+      allow delete: if isValidId(productId) && isAdmin();
+    }
+
+    match /market_prices/{priceId} {
+      allow get: if isValidId(priceId);
+      allow list: if true;
+      allow create: if isValidId(priceId) && isAdmin() && isValidMarketPrice(incoming());
+      allow update: if isValidId(priceId) && isAdmin() && isValidMarketPrice(incoming())
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'marketName', 'scope', 'country', 'grade',
+          'buyPriceUsdPerKg', 'sellPriceUsdPerKg', 'changePct24h',
+          'incoterm', 'active', 'updatedAt'
+        ]);
+      allow delete: if isValidId(priceId) && isAdmin();
+    }
+
+    match /farmer_alerts/{alertId} {
+      allow get: if isValidId(alertId);
+      allow list: if true;
+      allow create: if isValidId(alertId) && isAdmin() && isValidFarmerAlert(incoming())
+        && incoming().createdAt == request.time;
+      allow update: if isValidId(alertId) && isAdmin() && isValidFarmerAlert(incoming())
+        && incoming().createdAt == existing().createdAt
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'titlePt', 'titleEn', 'titleFr', 'bodyPt', 'bodyEn', 'bodyFr',
+          'severity', 'zone', 'seasonPhase', 'active', 'updatedAt'
+        ]);
+      allow delete: if isValidId(alertId) && isAdmin();
+    }
+
+    match /site_settings/{settingId} {
+      allow get: if isValidId(settingId);
+      allow list: if false;
+      allow create: if isValidId(settingId) && isAdmin() && isValidSiteSettings(incoming());
+      allow update: if isValidId(settingId) && isAdmin() && isValidSiteSettings(incoming())
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'companyName', 'projectLead', 'location', 'whatsapp', 'email', 'copyright',
+          'storyPt', 'storyEn', 'storyFr', 'fxUsdToMzn', 'fxEurToMzn', 'fxZarToMzn', 'updatedAt'
+        ]);
+      allow delete: if false;
+    }
+
+    match /orders/{orderId} {
+      allow get: if isValidId(orderId) && (isAdmin() || (isSignedIn() && existing().ownerId == request.auth.uid));
+      allow list: if isAdmin() || (isSignedIn() && existing().ownerId == request.auth.uid);
+      allow create: if isValidId(orderId) && isValidOrder(incoming())
+        && incoming().createdAt == request.time
+        && (
+          isAdmin()
+          || (isVerifiedUser() && incoming().ownerId == request.auth.uid && incoming().status == 'pending')
+          || (!isSignedIn() && incoming().ownerId == 'public_guest' && incoming().status == 'pending')
+        );
+      allow update: if isValidId(orderId) && isValidOrder(incoming())
+        && incoming().createdAt == existing().createdAt
+        && incoming().ownerId == existing().ownerId
+        && (
+          isAdmin()
+          || (
+            isVerifiedUser()
+            && existing().ownerId == request.auth.uid
+            && !(existing().status in ['completed', 'cancelled'])
+            && incoming().status == 'cancelled'
+            && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'notes', 'updatedAt'])
+          )
+        );
+      allow delete: if isValidId(orderId) && isAdmin();
+    }
+
+    match /quotes/{quoteId} {
+      allow get: if isValidId(quoteId) && (isAdmin() || (isSignedIn() && existing().ownerId == request.auth.uid));
+      allow list: if isAdmin() || (isSignedIn() && existing().ownerId == request.auth.uid);
+      allow create: if isValidId(quoteId) && isValidQuote(incoming())
+        && incoming().createdAt == request.time
+        && (
+          isAdmin()
+          || (isVerifiedUser() && incoming().ownerId == request.auth.uid && incoming().status == 'pending')
+          || (!isSignedIn() && incoming().ownerId == 'public_guest' && incoming().status == 'pending')
+        );
+      allow update: if isValidId(quoteId) && isAdmin() && isValidQuote(incoming())
+        && incoming().createdAt == existing().createdAt
+        && incoming().ownerId == existing().ownerId
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'offeredPriceUsd', 'status', 'notes', 'updatedAt'
+        ]);
+      allow delete: if isValidId(quoteId) && isAdmin();
+    }
+
+    match /contact_messages/{messageId} {
+      allow get: if isValidId(messageId) && (isAdmin() || (isSignedIn() && existing().ownerId == request.auth.uid));
+      allow list: if isAdmin() || (isSignedIn() && existing().ownerId == request.auth.uid);
+      allow create: if isValidId(messageId) && isValidContactMessage(incoming())
+        && incoming().createdAt == request.time
+        && incoming().status == 'new'
+        && (
+          isAdmin()
+          || (isVerifiedUser() && incoming().ownerId == request.auth.uid)
+          || (!isSignedIn() && incoming().ownerId == 'public_guest')
+        );
+      allow update: if isValidId(messageId) && isAdmin() && isValidContactMessage(incoming())
+        && incoming().createdAt == existing().createdAt
+        && incoming().ownerId == existing().ownerId
+        && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt']);
+      allow delete: if isValidId(messageId) && isAdmin();
+    }
+
+    match /financial_records/{recordId} {
+      allow get: if isValidId(recordId) && isAdmin();
+      allow list: if isAdmin();
+      allow create: if isValidId(recordId) && isAdmin() && isValidFinancialRecord(incoming())
+        && incoming().createdAt == request.time;
+      allow update: if isValidId(recordId) && isAdmin() && isValidFinancialRecord(incoming())
+        && incoming().createdAt == existing().createdAt
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'reference', 'periodMonth', 'txType', 'partner', 'market',
+          'grade', 'volumeKg', 'revenueMzn', 'costMzn', 'marginMzn',
+          'fxRateUsd', 'status', 'updatedAt'
+        ]);
+      allow delete: if isValidId(recordId) && isAdmin();
+    }
+
+    match /admins/{adminId} {
+      allow get: if isValidId(adminId) && (isOwner(adminId) || isAdmin());
+      allow list: if isAdmin();
+      allow create: if isValidId(adminId) && isAdmin() && isValidAdminUser(incoming());
+      allow update: if false;
+      allow delete: if isValidId(adminId) && isAdmin();
+    }
+  }
+}
