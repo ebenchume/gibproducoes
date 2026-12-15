@@ -154,7 +154,7 @@ export default function App() {
             href="#top"
             className="inline-flex items-center gap-2.5 font-display text-lg font-bold tracking-tight text-stone-900 whitespace-nowrap shrink-0"
           >
-            <GibLogo className="w-8 h-8" />
+            <GibLogo className="w-10 h-10" />
             <span>GIB</span>
           </a>
 
@@ -436,7 +436,7 @@ export default function App() {
                 </p>
 
                 <div className="mt-8 p-5 rounded-xl border border-stone-200 bg-[#FAFAF7] flex items-center gap-4">
-                  <GibLogo className="w-12 h-12 shrink-0" />
+                  <GibLogo className="w-16 h-16 shrink-0" />
                   <div>
                     <div className="text-xs text-stone-500">{t.hero.leadLabel}</div>
                     <div className="font-display text-lg font-semibold text-stone-900">
@@ -641,7 +641,7 @@ export default function App() {
         <div className="max-w-7xl mx-auto px-6 py-12">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-8 pb-8 border-b border-stone-800">
             <div className="flex items-center gap-3">
-              <GibLogo className="w-10 h-10" variant="light" />
+              <GibLogo className="w-14 h-14" variant="light" />
               <div>
                 <div className="font-display text-lg font-bold text-white">GIB</div>
                 <div className="text-xs text-stone-400">{settings.location}</div>
