@@ -6,6 +6,7 @@ import { AdminDashboard } from './components/AdminDashboard';
 import { GalleryAndContact } from './components/GalleryAndContact';
 import { GibLogo } from './components/GibLogo';
 import { MarketSection } from './components/MarketSection';
+import { OfflineIndicator, PWAInstallButton } from './components/PWAInstallControls';
 import { WeatherSeasonsSection } from './components/WeatherSeasonsSection';
 import {
   DEFAULT_FARMER_ALERTS,
@@ -330,6 +331,7 @@ export default function App() {
                   >
                     {t.hero.secondaryCta}
                   </a>
+                  <PWAInstallButton lang={lang} variant="hero" />
                 </div>
 
                 <div className="mt-8 pt-6 border-t border-stone-200 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-stone-600">
@@ -682,10 +684,14 @@ export default function App() {
               <div>{t.footer.projectLead}</div>
               <div className="font-mono">{t.footer.directContact}</div>
             </div>
-            <div className="text-stone-300 font-medium">{settings.copyright}</div>
+            <div className="flex flex-wrap items-center gap-4">
+              <PWAInstallButton lang={lang} variant="footer" />
+              <div className="text-stone-300 font-medium">{settings.copyright}</div>
+            </div>
           </div>
         </div>
       </footer>
+      <OfflineIndicator lang={lang} />
     </div>
   );
 }
