@@ -87,7 +87,7 @@ export const DEFAULT_SITE_SETTINGS: SiteSettings = {
   companyName: 'GIB',
   projectLead: 'Senhor Gil',
   location: 'Vila de Massinga, Província de Inhambane, Moçambique',
-  whatsapp: '847473434',
+  whatsapp: '827473434',
   email: 'ebenchume@sapo.mz',
   copyright: '© 2026 echpro, ei — Todos os direitos reservados.',
   storyPt:
