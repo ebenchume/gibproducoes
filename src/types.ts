@@ -105,7 +105,7 @@ export interface QuoteRecord {
   market: string;
   grade: string;
   quantityKg: number;
-  incoterm: 'EXW Massinga' | 'FOB Maputo' | 'FOB Nacala' | 'CIF' | 'Local';
+  incoterm: 'EXW Funhalouro' | 'EXW Massinga' | 'FOB Maputo' | 'FOB Nacala' | 'CIF' | 'Local';
   offeredPriceUsd: number;
   status: QuoteStatus;
   notes: string;

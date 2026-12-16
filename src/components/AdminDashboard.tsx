@@ -112,7 +112,7 @@ export function AdminDashboard({
   const [alertTitlePt, setAlertTitlePt] = useState('');
   const [alertBodyPt, setAlertBodyPt] = useState('');
   const [alertSeverity, setAlertSeverity] = useState<'info' | 'warning' | 'urgent'>('info');
-  const [alertZone, setAlertZone] = useState('Massinga Sede · Rovene');
+  const [alertZone, setAlertZone] = useState('Funhalouro Sede · Tome');
   const [alertSeason, setAlertSeason] = useState('Colheita & Secagem');
 
   // New Product Form
@@ -333,11 +333,11 @@ export function AdminDashboard({
         nameEn: newProdName.trim().slice(0, 120),
         nameFr: newProdName.trim().slice(0, 120),
         category: newProdCategory,
-        descPt: 'Lote selecionado pela equipa GIB em Massinga com rastreabilidade garantida.',
-        descEn: 'Selected lot by GIB Massinga team with full farmgate traceability.',
-        descFr: 'Lot sélectionné par GIB Massinga avec traçabilité complète.',
-        origin: 'Massinga, Inhambane',
-        gradeSpec: 'Qualidade Exportação GIB',
+        descPt: 'Lote selecionado pela equipa G&BM em Funhalouro com rastreabilidade garantida.',
+        descEn: 'Selected lot by G&BM Funhalouro team with full farmgate traceability.',
+        descFr: 'Lot sélectionné par G&BM Funhalouro avec traçabilité complète.',
+        origin: 'Funhalouro, Inhambane',
+        gradeSpec: 'Qualidade Exportação G&BM',
         buyPriceMzn: Number(newProdBuyMzn),
         sellPriceMzn: Number(newProdSellMzn),
         sellPriceUsd: sellUsd,
@@ -472,7 +472,7 @@ export function AdminDashboard({
         <header className="bg-white border-b border-stone-200 px-6 py-4 flex items-center justify-between">
           <div className="flex items-center gap-3">
             <GibLogo className="w-8 h-8" />
-            <span className="font-display text-lg font-bold text-stone-900">GIB · Administração</span>
+            <span className="font-display text-lg font-bold text-stone-900">G&amp;BM · Administração</span>
           </div>
           <button
             type="button"
@@ -493,7 +493,7 @@ export function AdminDashboard({
               Acesso ao Painel Administrativo
             </h1>
             <p className="text-sm text-stone-600 leading-relaxed mb-6">
-              Área reservada à gestão da GIB (Senhor Gil). Entre com a conta Google autorizada para gerir pedidos, cotações, alertas agrícolas, catálogo e relatórios financeiros.
+              Área reservada à gestão da G&amp;BM (Gil e Benedito Massingue). Entre com a conta Google autorizada para gerir pedidos, cotações, alertas agrícolas, catálogo e relatórios financeiros.
             </p>
 
             {user && !isAdmin && (
@@ -543,7 +543,7 @@ export function AdminDashboard({
           <div className="flex items-center gap-2.5">
             <GibLogo className="w-7 h-7" />
             <span className="font-display font-semibold text-stone-900">
-              Painel Administrativo GIB · Massinga
+              Painel Administrativo G&amp;BM · Funhalouro
             </span>
           </div>
         </div>
@@ -645,7 +645,7 @@ export function AdminDashboard({
                     Gestão de Pedidos ({filteredOrders.length})
                   </h2>
                   <p className="text-xs text-stone-500 mt-0.5">
-                    Ordens de compra de clientes e vendas de produtores à GIB
+                    Ordens de compra de clientes e vendas de produtores à G&amp;BM
                   </p>
                 </div>
 
@@ -674,7 +674,7 @@ export function AdminDashboard({
                     type="button"
                     onClick={() =>
                       exportCsv(
-                        'gib-pedidos.csv',
+                        'gebm-pedidos.csv',
                         ['Numero', 'Tipo', 'Cliente', 'Telefone', 'Produto', 'Qtd_Kg', 'Total_MZN', 'Estado'],
                         filteredOrders.map((o) => [
                           o.orderNumber,
@@ -727,7 +727,7 @@ export function AdminDashboard({
                           </td>
                           <td className="py-3 px-4">
                             <div className="text-xs font-medium text-[#14532D]">
-                              {o.orderType === 'buy_from_gib' ? 'Venda GIB' : 'Compra Produtor'}
+                              {o.orderType === 'buy_from_gib' ? 'Venda G&BM' : 'Compra Produtor'}
                             </div>
                             <div className="text-xs text-stone-700">
                               {o.productName} ({o.destinationMarket})
@@ -941,7 +941,7 @@ export function AdminDashboard({
               className="bg-white border border-stone-200 rounded-xl p-6 space-y-4"
             >
               <h2 className="font-display text-xl font-semibold text-stone-900">
-                Conteúdo Institucional da GIB
+                Conteúdo Institucional da G&amp;BM
               </h2>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div>
@@ -1044,7 +1044,7 @@ export function AdminDashboard({
                 <textarea
                   rows={3}
                   required
-                  placeholder="Instruções para os produtores de Massinga..."
+                  placeholder="Instruções para os produtores de Funhalouro..."
                   value={alertBodyPt}
                   onChange={(e) => setAlertBodyPt(e.target.value)}
                   className="w-full px-3 py-2 text-sm border border-stone-300 rounded-lg"
@@ -1227,7 +1227,7 @@ export function AdminDashboard({
                   type="button"
                   onClick={() =>
                     exportCsv(
-                      'gib-relatorio-financeiro.csv',
+                      'gebm-relatorio-financeiro.csv',
                       ['Referencia', 'Mes', 'Tipo', 'Parceiro', 'Mercado', 'Grau', 'Volume_Kg', 'Receita_MZN', 'Custo_MZN', 'Margem_MZN'],
                       filteredFinancials.map((f) => [
                         f.reference,

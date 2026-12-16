@@ -118,13 +118,13 @@ export const TRANSLATIONS: Record<
       admin: 'Painel Admin',
     },
     hero: {
-      locationTag: 'Vila de Massinga · Inhambane · Moçambique',
-      title: 'Produção, Compra e Exportação de Castanha de Caju de Massinga',
+      locationTag: 'Distrito de Funhalouro · Inhambane · Moçambique',
+      title: 'Produção, Compra e Exportação de Castanha de Caju de Funhalouro',
       subtitle:
-        'Sob a direção do Senhor Gil, a GIB liga diretamente os pomares familiares de Massinga aos mercados nacionais e internacionais com qualidade KOR 48+, pesagem justa e cotações transparentes.',
+        'Sedeada no distrito de Funhalouro, a G&BM (Gil e Benedito Massingue) liga os pomares familiares de Inhambane aos mercados nacionais e internacionais com qualidade KOR 48+, pesagem justa e cotações transparentes.',
       primaryCta: 'Solicitar Cotação / Pedido',
       secondaryCta: 'Ver Preços em Tempo Real',
-      leadLabel: 'Responsável do Projeto',
+      leadLabel: 'Direção do Projeto (G&BM)',
       kpi1Label: 'Compra Direta RCN',
       kpi1Value: '380+ Produtores',
       kpi2Label: 'Qualidade de Lote',
@@ -135,14 +135,14 @@ export const TRANSLATIONS: Record<
       kpi4Value: '6 Mercados Ativos',
     },
     history: {
-      heading: 'Raízes em Massinga, Padrão Internacional',
+      heading: 'Raízes em Funhalouro, Padrão Internacional',
       subheading:
-        'A nossa história nasce entre os cajueiros costeiros de Inhambane e cresce com confiança mútua entre agricultores, processadores e compradores globais.',
+        'A G&BM — Gil e Benedito Massingue nasce no distrito de Funhalouro e cresce com confiança mútua entre agricultores, processadores e compradores globais.',
       pillars: [
         {
           num: '01.',
           title: 'Compra Direta com Pagamento Justo',
-          text: 'Adquirimos castanha em bruto diretamente nas zonas de Rovene, Chicomo, Lionzuane e Massinga Sede com balanças aferidas e liquidação imediata.',
+          text: 'Adquirimos castanha em bruto diretamente nas zonas de Funhalouro Sede, Tome, Mavume e Tsenane com balanças aferidas e liquidação imediata.',
         },
         {
           num: '02.',
@@ -157,7 +157,7 @@ export const TRANSLATIONS: Record<
       ],
     },
     products: {
-      heading: 'Catálogo de Castanha e Derivados GIB',
+      heading: 'Catálogo de Castanha e Derivados G&BM',
       subheading:
         'Lotes disponíveis para compra comercial, retalho nacional e exportação contentorizada, ou receção de castanha em bruto.',
       all: 'Todos',
@@ -194,7 +194,7 @@ export const TRANSLATIONS: Record<
     weather: {
       heading: 'Meteorologia, Épocas e Alertas Agrícolas',
       subheading:
-        'Dados meteorológicos em tempo real para Massinga (-23.33°S, 35.38°E), calendário fenológico da safra e alertas operacionais para agricultores.',
+        'Dados meteorológicos em tempo real para Funhalouro (-23.08°S, 34.38°E), calendário fenológico da safra e alertas operacionais para agricultores.',
       dryingIndex: 'Índice de Secagem Solar',
       dryingGood: 'Condições Ideais de Secagem',
       dryingModerate: 'Secagem Moderada — Vigiar Humidade',
@@ -202,7 +202,7 @@ export const TRANSLATIONS: Record<
       humidity: 'Humidade Relativa',
       wind: 'Vento',
       rain: 'Precipitação',
-      forecast7d: 'Previsão 7 Dias · Massinga',
+      forecast7d: 'Previsão 7 Dias · Funhalouro',
       seasonsHeading: 'Épocas de Produção do Caju em Inhambane',
       alertsHeading: 'Alertas Ativos para Agricultores',
       allZones: 'Todas as Zonas',
@@ -219,19 +219,19 @@ export const TRANSLATIONS: Record<
     contact: {
       heading: 'Pedidos, Cotações e Contacto Direto',
       subheading:
-        'Registe uma ordem de compra ou venda, solicite cotação FOB/CIF ou envie uma mensagem direta para a equipa do Senhor Gil em Massinga.',
+        'Registe uma ordem de compra ou venda, solicite cotação FOB/CIF ou envie uma mensagem direta para a equipa da G&BM (Gil e Benedito Massingue) em Funhalouro.',
       orderTab: 'Fazer Pedido (Compra/Venda)',
       quoteTab: 'Solicitar Cotação Export',
       messageTab: 'Mensagem Direta',
-      submitOrder: 'Submeter Pedido à GIB',
+      submitOrder: 'Submeter Pedido à G&BM',
       submitQuote: 'Solicitar Cotação Formal',
       submitMessage: 'Enviar Mensagem',
       successTitle: 'Registo enviado com sucesso',
-      successText: 'A nossa equipa comercial em Massinga recebeu o seu pedido e responderá em breve.',
+      successText: 'A nossa equipa comercial em Funhalouro recebeu o seu pedido e responderá em breve.',
       whatsappBtn: 'Falar no WhatsApp (827473434)',
     },
     footer: {
-      projectLead: 'Responsável do Projeto: Senhor Gil · Vila de Massinga, Inhambane',
+      projectLead: 'Projeto G&BM (Gil e Benedito Massingue) · Distrito de Funhalouro, Inhambane',
       directContact: 'WhatsApp: +258 827 473 434 · Email: ebenchume@sapo.mz',
       rights: '© 2026 echpro, ei — Todos os direitos reservados.',
     },
@@ -246,13 +246,13 @@ export const TRANSLATIONS: Record<
       admin: 'Admin Portal',
     },
     hero: {
-      locationTag: 'Massinga Town · Inhambane · Mozambique',
-      title: 'Cashew Production, Sourcing and Export from Massinga',
+      locationTag: 'Funhalouro District · Inhambane · Mozambique',
+      title: 'Cashew Production, Sourcing and Export from Funhalouro',
       subtitle:
-        'Led by Senhor Gil, GIB connects family cashew orchards in Massinga directly to domestic and global buyers with KOR 48+ quality grading, transparent weighing, and live pricing.',
+        'Headquartered in Funhalouro District, G&BM (Gil e Benedito Massingue) connects family cashew orchards across Inhambane directly to domestic and global buyers with KOR 48+ quality grading and live pricing.',
       primaryCta: 'Request Quote / Order',
       secondaryCta: 'Explore Live Prices',
-      leadLabel: 'Project Lead',
+      leadLabel: 'Project Directors (G&BM)',
       kpi1Label: 'Direct RCN Sourcing',
       kpi1Value: '380+ Growers',
       kpi2Label: 'Lot Quality',
@@ -263,14 +263,14 @@ export const TRANSLATIONS: Record<
       kpi4Value: '6 Active Markets',
     },
     history: {
-      heading: 'Rooted in Massinga, Built for Global Trade',
+      heading: 'Rooted in Funhalouro, Built for Global Trade',
       subheading:
-        'Our story grows across Inhambane’s coastal cashew belt through fair partnerships between rural farmers, processors, and international buyers.',
+        'G&BM — Gil e Benedito Massingue is anchored in Funhalouro District, growing through fair partnerships between rural farmers, processors, and international buyers.',
       pillars: [
         {
           num: '01.',
           title: 'Direct Farmgate Purchasing',
-          text: 'We buy raw cashew nuts directly across Rovene, Chicomo, Lionzuane, and Massinga using calibrated scales and prompt cash settlement.',
+          text: 'We buy raw cashew nuts directly across Funhalouro Sede, Tome, Mavume, and Tsenane using calibrated scales and prompt cash settlement.',
         },
         {
           num: '02.',
@@ -285,7 +285,7 @@ export const TRANSLATIONS: Record<
       ],
     },
     products: {
-      heading: 'GIB Cashew & Kernel Catalog',
+      heading: 'G&BM Cashew & Kernel Catalog',
       subheading:
         'Available lots for commercial purchase, domestic distribution, containerized export, or farmgate raw nut delivery.',
       all: 'All',
@@ -322,7 +322,7 @@ export const TRANSLATIONS: Record<
     weather: {
       heading: 'Meteorology, Harvest Seasons & Farmer Alerts',
       subheading:
-        'Real-time weather monitoring for Massinga (-23.33°S, 35.38°E), annual cashew phenology calendar, and actionable grower advisories.',
+        'Real-time weather monitoring for Funhalouro (-23.08°S, 34.38°E), annual cashew phenology calendar, and actionable grower advisories.',
       dryingIndex: 'Solar Drying Index',
       dryingGood: 'Ideal Drying Conditions',
       dryingModerate: 'Moderate Drying — Monitor Moisture',
@@ -330,7 +330,7 @@ export const TRANSLATIONS: Record<
       humidity: 'Relative Humidity',
       wind: 'Wind Speed',
       rain: 'Precipitation',
-      forecast7d: '7-Day Forecast · Massinga',
+      forecast7d: '7-Day Forecast · Funhalouro',
       seasonsHeading: 'Inhambane Cashew Production Seasons',
       alertsHeading: 'Active Grower Alerts',
       allZones: 'All Zones',
@@ -338,7 +338,7 @@ export const TRANSLATIONS: Record<
     gallery: {
       heading: 'Production & Trading Gallery',
       subheading:
-        'Field operations from coastal orchards and sun-drying mats to grading stations and export warehouse pallets.',
+        'Field operations from orchards and sun-drying mats to grading stations and export warehouse pallets.',
       all: 'All',
       production: 'Production',
       trading: 'Trading',
@@ -347,19 +347,19 @@ export const TRANSLATIONS: Record<
     contact: {
       heading: 'Orders, Quotes & Direct Contact',
       subheading:
-        'Submit a buy or sell order, request formal FOB/CIF pricing, or message Senhor Gil’s commercial desk in Massinga.',
+        'Submit a buy or sell order, request formal FOB/CIF pricing, or message the G&BM (Gil e Benedito Massingue) desk in Funhalouro.',
       orderTab: 'Place Order (Buy/Sell)',
       quoteTab: 'Request Export Quote',
       messageTab: 'General Message',
-      submitOrder: 'Submit Order to GIB',
+      submitOrder: 'Submit Order to G&BM',
       submitQuote: 'Request Formal Quote',
       submitMessage: 'Send Message',
       successTitle: 'Submission received',
-      successText: 'Our commercial desk in Massinga has recorded your request and will respond shortly.',
+      successText: 'Our commercial desk in Funhalouro has recorded your request and will respond shortly.',
       whatsappBtn: 'Chat on WhatsApp (827473434)',
     },
     footer: {
-      projectLead: 'Project Lead: Senhor Gil · Massinga, Inhambane, Mozambique',
+      projectLead: 'G&BM (Gil e Benedito Massingue) · Funhalouro District, Inhambane',
       directContact: 'WhatsApp: +258 827 473 434 · Email: ebenchume@sapo.mz',
       rights: '© 2026 echpro, ei — All rights reserved.',
     },
@@ -374,13 +374,13 @@ export const TRANSLATIONS: Record<
       admin: 'Portail Admin',
     },
     hero: {
-      locationTag: 'Ville de Massinga · Inhambane · Mozambique',
-      title: 'Production, Achat et Exportation de Noix de Cajou à Massinga',
+      locationTag: 'District de Funhalouro · Inhambane · Mozambique',
+      title: 'Production, Achat et Exportation de Noix de Cajou à Funhalouro',
       subtitle:
-        'Dirigée par Senhor Gil, GIB relie directement les vergers familiaux de Massinga aux marchés nationaux et internationaux avec une qualité KOR 48+, un pesage transparent et des cotations en direct.',
+        'Basée dans le district de Funhalouro, G&BM (Gil e Benedito Massingue) relie les vergers familiaux d’Inhambane aux marchés nationaux et internationaux avec une qualité KOR 48+ et des cotations en direct.',
       primaryCta: 'Demander Devis / Commande',
       secondaryCta: 'Voir les Prix en Direct',
-      leadLabel: 'Responsable du Projet',
+      leadLabel: 'Direction du Projet (G&BM)',
       kpi1Label: 'Collecte Directe RCN',
       kpi1Value: '380+ Producteurs',
       kpi2Label: 'Qualité des Lots',
@@ -391,14 +391,14 @@ export const TRANSLATIONS: Record<
       kpi4Value: '6 Marchés Actifs',
     },
     history: {
-      heading: 'Enracinés à Massinga, Tournés vers l’International',
+      heading: 'Enracinés à Funhalouro, Tournés vers l’International',
       subheading:
-        'Notre entreprise unit la tradition anacardière d’Inhambane à l’exigence logistique des marchés mondiaux.',
+        'G&BM — Gil e Benedito Massingue unit la tradition anacardière de Funhalouro à l’exigence logistique des marchés mondiaux.',
       pillars: [
         {
           num: '01.',
           title: 'Achat Direct aux Agriculteurs',
-          text: 'Collecte directe à Rovene, Chicomo, Lionzuane et Massinga avec balances étalonnées et paiement rapide.',
+          text: 'Collecte directe à Funhalouro Sede, Tome, Mavume et Tsenane avec balances étalonnées et paiement rapide.',
         },
         {
           num: '02.',
@@ -413,7 +413,7 @@ export const TRANSLATIONS: Record<
       ],
     },
     products: {
-      heading: 'Catalogue Cajou & Amandes GIB',
+      heading: 'Catalogue Cajou & Amandes G&BM',
       subheading:
         'Lots disponibles pour achat commercial, distribution nationale, exportation ou livraison de noix brutes.',
       all: 'Tous',
@@ -450,7 +450,7 @@ export const TRANSLATIONS: Record<
     weather: {
       heading: 'Météorologie, Saisons & Alertes Agricoles',
       subheading:
-        'Prévisions météo en direct pour Massinga (-23.33°S, 35.38°E), calendrier de production et alertes pour les producteurs.',
+        'Prévisions météo en direct pour Funhalouro (-23.08°S, 34.38°E), calendrier de production et alertes pour les producteurs.',
       dryingIndex: 'Indice de Séchage Solaire',
       dryingGood: 'Conditions Idéales de Séchage',
       dryingModerate: 'Séchage Modéré — Surveiller l’Humidité',
@@ -458,7 +458,7 @@ export const TRANSLATIONS: Record<
       humidity: 'Humidité Relative',
       wind: 'Vent',
       rain: 'Précipitations',
-      forecast7d: 'Prévisions 7 Jours · Massinga',
+      forecast7d: 'Prévisions 7 Jours · Funhalouro',
       seasonsHeading: 'Saisons de Production à Inhambane',
       alertsHeading: 'Alertes Actives aux Agriculteurs',
       allZones: 'Toutes les Zones',
@@ -466,7 +466,7 @@ export const TRANSLATIONS: Record<
     gallery: {
       heading: 'Galerie de Production & Commercialisation',
       subheading:
-        'Aperçu des vergers côtiers, du séchage sur nattes, du triage des amandes et de la logistique d’exportation.',
+        'Aperçu des vergers, du séchage sur nattes, du triage des amandes et de la logistique d’exportation.',
       all: 'Toutes',
       production: 'Production',
       trading: 'Commercialisation',
@@ -475,7 +475,7 @@ export const TRANSLATIONS: Record<
     contact: {
       heading: 'Commandes, Devis & Contact Direct',
       subheading:
-        'Soumettez une commande d’achat ou de vente, demandez un devis FOB/CIF ou écrivez à l’équipe de Senhor Gil à Massinga.',
+        'Soumettez une commande d’achat ou de vente, demandez un devis FOB/CIF ou écrivez à l’équipe G&BM (Gil e Benedito Massingue) à Funhalouro.',
       orderTab: 'Passer Commande',
       quoteTab: 'Demander un Devis',
       messageTab: 'Message Direct',
@@ -483,11 +483,11 @@ export const TRANSLATIONS: Record<
       submitQuote: 'Demander le Devis',
       submitMessage: 'Envoyer le Message',
       successTitle: 'Demande enregistrée',
-      successText: 'Notre bureau commercial à Massinga a bien reçu votre demande et vous répondra rapidement.',
+      successText: 'Notre bureau commercial à Funhalouro a bien reçu votre demande et vous répondra rapidement.',
       whatsappBtn: 'Écrire sur WhatsApp (827473434)',
     },
     footer: {
-      projectLead: 'Responsable du Projet : Senhor Gil · Massinga, Inhambane',
+      projectLead: 'Projet G&BM (Gil e Benedito Massingue) · District de Funhalouro, Inhambane',
       directContact: 'WhatsApp : +258 827 473 434 · Email : ebenchume@sapo.mz',
       rights: '© 2026 echpro, ei — Tous droits réservés.',
     },

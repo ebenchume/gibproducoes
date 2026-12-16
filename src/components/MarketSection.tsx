@@ -33,7 +33,7 @@ export function MarketSection({
 
   // Converter state
   const [selectedProductCode, setSelectedProductCode] = useState<string>(
-    products[0]?.code || 'RCN-MSG-48'
+    products[0]?.code || 'RCN-FNH-48'
   );
   const [qtyInput, setQtyInput] = useState<number>(1000);
   const [unitType, setUnitType] = useState<'kg' | 'bag80' | 'mt'>('kg');
@@ -133,7 +133,7 @@ export function MarketSection({
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
           <div className="max-w-2xl">
             <p className="text-xs font-medium text-[#14532D] tracking-wide mb-2">
-              Massinga · Maputo · Nacala · Vietname · Índia · Europa
+              Funhalouro · Maputo · Nacala · Vietname · Índia · Europa
             </p>
             <h2 className="font-display text-3xl sm:text-4xl font-semibold text-stone-900 tracking-tight text-balance">
               {t.heading}
@@ -208,7 +208,7 @@ export function MarketSection({
                 <div className="flex items-baseline justify-between sm:block">
                   <span className="text-xs text-stone-500 flex items-center gap-1.5">
                     <span className="w-2.5 h-0.5 bg-[#B45309] inline-block" />
-                    Compra Massinga
+                    Compra Funhalouro
                   </span>
                   <span className="font-mono tabular-nums text-base font-semibold text-stone-900">
                     {currSymbol} {(hoveredPoint.nationalBuyUsd * fxFactor).toFixed(2)}/kg
@@ -434,7 +434,7 @@ export function MarketSection({
                     </span>
                   </div>
                   <div className="flex items-baseline justify-between">
-                    <span className="text-xs text-stone-600">Valor Venda Comercial GIB</span>
+                    <span className="text-xs text-stone-600">Valor Venda Comercial G&amp;BM</span>
                     <span className="font-mono tabular-nums text-xl font-semibold text-[#14532D]">
                       {formatCurrencyValue(convertedSellMzn, currency, settings)}
                     </span>

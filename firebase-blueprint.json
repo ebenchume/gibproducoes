@@ -145,7 +145,7 @@
         "market": { "type": "string", "minLength": 2, "maxLength": 100 },
         "grade": { "type": "string", "minLength": 2, "maxLength": 60 },
         "quantityKg": { "type": "number" },
-        "incoterm": { "type": "string", "enum": ["EXW Massinga", "FOB Maputo", "FOB Nacala", "CIF", "Local"] },
+        "incoterm": { "type": "string", "enum": ["EXW Funhalouro", "EXW Massinga", "FOB Maputo", "FOB Nacala", "CIF", "Local"] },
         "offeredPriceUsd": { "type": "number" },
         "status": { "type": "string", "enum": ["pending", "quoted", "accepted", "rejected"] },
         "notes": { "type": "string", "maxLength": 600 },

@@ -48,7 +48,7 @@ export function WeatherSeasonsSection({ lang, alerts }: WeatherSeasonsSectionPro
     async function loadWeather() {
       try {
         const url =
-          'https://api.open-meteo.com/v1/forecast?latitude=-23.3306&longitude=35.3789&current=temperature_2m,relative_humidity_2m,precipitation,wind_speed_10m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max&timezone=Africa%2FMaputo';
+          'https://api.open-meteo.com/v1/forecast?latitude=-23.0833&longitude=34.3833&current=temperature_2m,relative_humidity_2m,precipitation,wind_speed_10m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max&timezone=Africa%2FMaputo';
         const res = await fetch(url);
         if (!res.ok) return;
         const data = await res.json();
@@ -129,7 +129,7 @@ export function WeatherSeasonsSection({ lang, alerts }: WeatherSeasonsSectionPro
       <div className="max-w-7xl mx-auto px-6">
         <div className="max-w-2xl mb-12">
           <p className="text-xs font-medium text-[#14532D] tracking-wide mb-2">
-            Estação Massinga · 23.33°S 35.38°E · {weather.isLive ? 'Open-Meteo Live' : 'Referência Sazonal'}
+            Estação Funhalouro · 23.08°S 34.38°E · {weather.isLive ? 'Open-Meteo Live' : 'Referência Sazonal'}
           </p>
           <h2 className="font-display text-3xl sm:text-4xl font-semibold text-stone-900 tracking-tight text-balance">
             {t.heading}
@@ -143,7 +143,7 @@ export function WeatherSeasonsSection({ lang, alerts }: WeatherSeasonsSectionPro
             <div>
               <div className="flex items-start justify-between gap-4 mb-6">
                 <div>
-                  <span className="text-xs text-stone-500">Vila de Massinga · Agora</span>
+                  <span className="text-xs text-stone-500">Distrito de Funhalouro · Agora</span>
                   <div className="font-display text-5xl font-semibold text-stone-900 font-mono tabular-nums mt-1">
                     {weather.currentTemp}°C
                   </div>

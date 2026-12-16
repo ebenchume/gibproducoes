@@ -156,7 +156,7 @@ export default function App() {
             className="inline-flex items-center gap-2.5 font-display text-lg font-bold tracking-tight text-stone-900 whitespace-nowrap shrink-0"
           >
             <GibLogo className="w-10 h-10" />
-            <span>GIB</span>
+            <span>G&amp;BM</span>
           </a>
 
           {/* Zone 2: 5 concise single-line nav links */}
@@ -366,19 +366,19 @@ export default function App() {
                   {!heroBroken ? (
                     <img
                       src={HERO_IMAGE}
-                      alt="Colheita de castanha de caju em Massinga, Moçambique"
+                      alt="Colheita de castanha de caju em Funhalouro, Moçambique"
                       referrerPolicy="no-referrer"
                       onError={() => setHeroBroken(true)}
                       className="w-full h-full object-cover"
                     />
                   ) : (
                     <div className="w-full h-full bg-gradient-to-br from-[#14532D] to-stone-900 flex items-center justify-center p-8 text-white font-display text-2xl">
-                      GIB · Massinga, Inhambane
+                      G&amp;BM · Funhalouro, Inhambane
                     </div>
                   )}
                   <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent p-6 text-white">
                     <div className="text-xs text-amber-300 font-medium mb-1">
-                      Safra de Inhambane · Massinga
+                      Safra de Inhambane · Funhalouro
                     </div>
                     <div className="text-sm font-medium">
                       Rastreabilidade do pomar à exportação com padrão KOR 48+
@@ -424,7 +424,7 @@ export default function App() {
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
               <div className="lg:col-span-5">
                 <p className="text-xs font-medium text-[#14532D] tracking-wide mb-2">
-                  GIB · {settings.location}
+                  G&amp;BM · {settings.location}
                 </p>
                 <h2 className="font-display text-3xl sm:text-4xl font-semibold text-stone-900 tracking-tight text-balance">
                   {t.history.heading}
@@ -445,7 +445,7 @@ export default function App() {
                       {settings.projectLead}
                     </div>
                     <div className="text-xs text-stone-600 mt-0.5">
-                      Vila de Massinga · +258 {settings.whatsapp}
+                      Distrito de Funhalouro · +258 {settings.whatsapp}
                     </div>
                   </div>
                 </div>
@@ -476,7 +476,7 @@ export default function App() {
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
               <div className="max-w-2xl">
                 <p className="text-xs font-medium text-[#14532D] tracking-wide mb-2">
-                  Qualidade Massinga · Compra & Venda
+                  Qualidade Funhalouro · Compra & Venda
                 </p>
                 <h2 className="font-display text-3xl sm:text-4xl font-semibold text-stone-900 tracking-tight text-balance">
                   {t.products.heading}
@@ -645,7 +645,7 @@ export default function App() {
             <div className="flex items-center gap-3">
               <GibLogo className="w-14 h-14" variant="light" />
               <div>
-                <div className="font-display text-lg font-bold text-white">GIB</div>
+                <div className="font-display text-lg font-bold text-white">G&amp;BM — Gil e Benedito Massingue</div>
                 <div className="text-xs text-stone-400">{settings.location}</div>
               </div>
             </div>

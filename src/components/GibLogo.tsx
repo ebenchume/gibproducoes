@@ -19,9 +19,9 @@ export function GibLogo({ className = 'w-10 h-10', variant = 'dark' }: GibLogoPr
     return (
       <div
         className={`${className} ${frameClass} rounded-lg flex items-center justify-center font-display font-bold text-xs text-[#14532D] shrink-0`}
-        aria-label="GIB Logotipo"
+        aria-label="G&BM Logotipo"
       >
-        GIB
+        G&amp;BM
       </div>
     );
   }
@@ -32,7 +32,7 @@ export function GibLogo({ className = 'w-10 h-10', variant = 'dark' }: GibLogoPr
     >
       <img
         src={GIB_LOGO_SRC}
-        alt="GIB — Agro-Negócios & Caju"
+        alt="G&BM — Gil e Benedito Massingue"
         referrerPolicy="no-referrer"
         onError={() => setImgError(true)}
         className="w-full h-full object-contain"

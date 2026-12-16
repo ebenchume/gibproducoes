@@ -54,7 +54,7 @@ export function GalleryAndContact({
   const [customerPhone, setCustomerPhone] = useState('');
   const [customerEmail, setCustomerEmail] = useState('');
   const [destinationMarket, setDestinationMarket] = useState('Maputo (Nacional)');
-  const [productCode, setProductCode] = useState(products[0]?.code || 'RCN-MSG-48');
+  const [productCode, setProductCode] = useState(products[0]?.code || 'RCN-FNH-48');
   const [orderQty, setOrderQty] = useState(1000);
   const [orderNotes, setOrderNotes] = useState('');
 
@@ -66,7 +66,7 @@ export function GalleryAndContact({
   const [quoteGrade, setQuoteGrade] = useState('RCN KOR 48+');
   const [quoteQty, setQuoteQty] = useState(18000);
   const [quoteIncoterm, setQuoteIncoterm] = useState<
-    'EXW Massinga' | 'FOB Maputo' | 'FOB Nacala' | 'CIF' | 'Local'
+    'EXW Funhalouro' | 'EXW Massinga' | 'FOB Maputo' | 'FOB Nacala' | 'CIF' | 'Local'
   >('FOB Maputo');
   const [quoteNotes, setQuoteNotes] = useState('');
 
@@ -108,7 +108,7 @@ export function GalleryAndContact({
     const unitPriceMzn =
       orderType === 'sell_to_gib' ? selectedProd?.buyPriceMzn || 54 : selectedProd?.sellPriceMzn || 76;
     const qty = Math.max(1, Math.min(10000000, Number(orderQty) || 1));
-    const orderNum = `GIB-${Math.floor(100000 + Math.random() * 899999)}`;
+    const orderNum = `GBM-${Math.floor(100000 + Math.random() * 899999)}`;
     const uid = auth.currentUser?.emailVerified ? auth.currentUser.uid : 'public_guest';
 
     setSubmitting(true);
@@ -122,7 +122,7 @@ export function GalleryAndContact({
         customerPhone: customerPhone.trim().slice(0, 40),
         customerEmail: customerEmail.trim().slice(0, 120),
         destinationMarket: destinationMarket.trim().slice(0, 100),
-        productCode: (selectedProd?.code || 'RCN-MSG-48').slice(0, 24),
+        productCode: (selectedProd?.code || 'RCN-FNH-48').slice(0, 24),
         productName: (selectedProd?.namePt || 'Castanha de Caju').slice(0, 120),
         quantityKg: qty,
         unitPriceMzn,
@@ -236,7 +236,7 @@ export function GalleryAndContact({
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
             <div className="max-w-2xl">
               <p className="text-xs font-medium text-[#14532D] tracking-wide mb-2">
-                Massinga · Inhambane · Armazéns & Pomares
+                Funhalouro · Inhambane · Armazéns & Pomares
               </p>
               <h2 className="font-display text-3xl sm:text-4xl font-semibold text-stone-900 tracking-tight text-balance">
                 {tg.heading}
@@ -373,7 +373,7 @@ export function GalleryAndContact({
             <div className="lg:col-span-5 space-y-6">
               <div>
                 <p className="text-xs font-medium text-[#14532D] tracking-wide mb-2">
-                  GIB · Vila de Massinga
+                  G&amp;BM · Distrito de Funhalouro
                 </p>
                 <h2 className="font-display text-3xl sm:text-4xl font-semibold text-stone-900 tracking-tight text-balance">
                   {tc.heading}
@@ -426,7 +426,7 @@ export function GalleryAndContact({
 
               <a
                 href={`https://wa.me/258${settings.whatsapp.replace(/\D/g, '')}?text=${encodeURIComponent(
-                  'Olá Senhor Gil / GIB Massinga, gostaria de tratar sobre castanha de caju.'
+                  'Olá G&BM (Gil e Benedito Massingue) — Funhalouro, gostaria de tratar sobre castanha de caju.'
                 )}`}
                 target="_blank"
                 rel="noreferrer"
@@ -496,7 +496,7 @@ export function GalleryAndContact({
                           : 'text-stone-700 hover:text-stone-900'
                       }`}
                     >
-                      Comprar da GIB
+                      Comprar da G&amp;BM
                     </button>
                     <button
                       type="button"
@@ -507,7 +507,7 @@ export function GalleryAndContact({
                           : 'text-stone-700 hover:text-stone-900'
                       }`}
                     >
-                      Vender Safra à GIB
+                      Vender Safra à G&amp;BM
                     </button>
                   </div>
 
@@ -708,12 +708,18 @@ export function GalleryAndContact({
                         value={quoteIncoterm}
                         onChange={(e) =>
                           setQuoteIncoterm(
-                            e.target.value as 'EXW Massinga' | 'FOB Maputo' | 'FOB Nacala' | 'CIF' | 'Local'
+                            e.target.value as
+                              | 'EXW Funhalouro'
+                              | 'EXW Massinga'
+                              | 'FOB Maputo'
+                              | 'FOB Nacala'
+                              | 'CIF'
+                              | 'Local'
                           )
                         }
                         className="w-full px-3 py-2.5 text-sm border border-stone-300 rounded-lg bg-[#FAFAF7] focus:outline-none focus:border-[#14532D]"
                       >
-                        <option value="EXW Massinga">EXW Massinga</option>
+                        <option value="EXW Funhalouro">EXW Funhalouro</option>
                         <option value="FOB Maputo">FOB Maputo</option>
                         <option value="FOB Nacala">FOB Nacala</option>
                         <option value="CIF">CIF</option>

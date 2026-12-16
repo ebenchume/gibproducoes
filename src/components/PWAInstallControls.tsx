@@ -28,15 +28,15 @@ const LABELS: Record<
 > = {
   pt: {
     btn: 'Instalar App (Android / iOS / PC)',
-    title: 'Instalar Aplicativo GIB Caju',
+    title: 'Instalar Aplicativo G&BM Caju',
     subtitle:
-      'Execute a plataforma GIB como aplicativo nativo com acesso rápido, ícone no ecrã inicial e consulta offline.',
+      'Execute a plataforma G&BM (Gil e Benedito Massingue) como aplicativo nativo com acesso rápido, ícone no ecrã inicial e consulta offline.',
     installNow: 'Instalar Diretamente Agora',
     androidTitle: 'Android (Chrome / Edge / Samsung Internet)',
     androidSteps: [
       'Toque em "Instalar Diretamente Agora" se disponível ou abra o menu (⋮) no Chrome.',
       'Selecione "Instalar aplicativo" ou "Adicionar ao ecrã principal".',
-      'Confirme para criar o ícone GIB na gaveta de apps e ecrã inicial.',
+      'Confirme para criar o ícone G&BM na gaveta de apps e ecrã inicial.',
     ],
     iosTitle: 'iPhone & iPad (iOS Safari)',
     iosSteps: [
@@ -47,7 +47,7 @@ const LABELS: Record<
     ubuntuTitle: 'Ubuntu Linux, Windows & macOS (Chrome / Chromium / Edge)',
     ubuntuSteps: [
       'Clique no ícone de instalação (computador com seta) na barra de endereço do Chrome/Edge.',
-      'Ou abra o menu (⋮) → "Guardar e partilhar" → "Instalar GIB — Agro-Negócios & Caju".',
+      'Ou abra o menu (⋮) → "Guardar e partilhar" → "Instalar G&BM — Gil e Benedito Massingue".',
       'No Ubuntu, o app passa a aparecer no lançador de aplicações do sistema e na doca.',
     ],
     close: 'Fechar',
@@ -55,15 +55,15 @@ const LABELS: Record<
   },
   en: {
     btn: 'Install App (Android / iOS / PC)',
-    title: 'Install GIB Cashew App',
+    title: 'Install G&BM Cashew App',
     subtitle:
-      'Run the GIB platform as an installable app with a home screen icon, standalone window, and offline cache.',
+      'Run the G&BM (Gil e Benedito Massingue) platform as an installable app with a home screen icon, standalone window, and offline cache.',
     installNow: 'Install Directly Now',
     androidTitle: 'Android (Chrome / Edge / Samsung Internet)',
     androidSteps: [
       'Tap "Install Directly Now" if available, or open the Chrome menu (⋮).',
       'Choose "Install app" or "Add to Home screen".',
-      'Confirm to add the GIB app icon to your launcher.',
+      'Confirm to add the G&BM app icon to your launcher.',
     ],
     iosTitle: 'iPhone & iPad (iOS Safari)',
     iosSteps: [
@@ -74,7 +74,7 @@ const LABELS: Record<
     ubuntuTitle: 'Ubuntu Linux, Windows & macOS (Chrome / Chromium / Edge)',
     ubuntuSteps: [
       'Click the Install icon inside the Chrome/Edge address bar.',
-      'Or open Menu (⋮) → "Save and share" → "Install GIB — Agro-Negócios & Caju".',
+      'Or open Menu (⋮) → "Save and share" → "Install G&BM — Gil e Benedito Massingue".',
       'On Ubuntu, the app integrates directly into your desktop application launcher.',
     ],
     close: 'Close',
@@ -82,15 +82,15 @@ const LABELS: Record<
   },
   fr: {
     btn: 'Installer l’App (Android / iOS / PC)',
-    title: 'Installer l’Application GIB Cajou',
+    title: 'Installer l’Application G&BM Cajou',
     subtitle:
-      'Utilisez la plateforme GIB comme application autonome avec icône sur l’écran d’accueil et mode hors ligne.',
+      'Utilisez la plateforme G&BM (Gil e Benedito Massingue) comme application autonome avec icône sur l’écran d’accueil et mode hors ligne.',
     installNow: 'Installer Maintenant',
     androidTitle: 'Android (Chrome / Edge / Samsung Internet)',
     androidSteps: [
       'Appuyez sur "Installer Maintenant" ou ouvrez le menu Chrome (⋮).',
       'Sélectionnez "Installer l’application" ou "Ajouter à l’écran d’accueil".',
-      'Confirmez pour ajouter l’icône GIB sur votre appareil.',
+      'Confirmez pour ajouter l’icône G&BM sur votre appareil.',
     ],
     iosTitle: 'iPhone & iPad (iOS Safari)',
     iosSteps: [
@@ -101,7 +101,7 @@ const LABELS: Record<
     ubuntuTitle: 'Ubuntu Linux, Windows & macOS (Chrome / Chromium / Edge)',
     ubuntuSteps: [
       'Cliquez sur l’icône d’installation dans la barre d’adresse Chrome/Edge.',
-      'Ou Menu (⋮) → "Enregistrer et partager" → "Installer GIB".',
+      'Ou Menu (⋮) → "Enregistrer et partager" → "Installer G&BM".',
       'Sur Ubuntu, l’application apparaît dans votre lanceur d’applications.',
     ],
     close: 'Fermer',

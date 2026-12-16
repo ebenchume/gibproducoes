@@ -20,10 +20,10 @@ export default defineConfig(() => {
         ],
         manifest: {
           id: '/',
-          name: 'GIB — Agro-Negócios & Caju',
-          short_name: 'GIB Caju',
+          name: 'G&BM — Gil e Benedito Massingue',
+          short_name: 'G&BM Caju',
           description:
-            'Produção, compra, venda e exportação de castanha de caju em Massinga, Moçambique.',
+            'Produção, compra, venda e exportação de castanha de caju da G&BM no distrito de Funhalouro, Moçambique.',
           theme_color: '#14532D',
           background_color: '#FAFAF7',
           display: 'standalone',

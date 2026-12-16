@@ -202,7 +202,7 @@ service cloud.firestore {
       && isStr(data.market, 2, 100)
       && isStr(data.grade, 2, 60)
       && isNum(data.quantityKg, 1, 10000000)
-      && data.incoterm in ['EXW Massinga', 'FOB Maputo', 'FOB Nacala', 'CIF', 'Local']
+      && data.incoterm in ['EXW Funhalouro', 'EXW Massinga', 'FOB Maputo', 'FOB Nacala', 'CIF', 'Local']
       && isNum(data.offeredPriceUsd, 0, 10000000)
       && data.status in ['pending', 'quoted', 'accepted', 'rejected']
       && isStr(data.notes, 0, 600)
