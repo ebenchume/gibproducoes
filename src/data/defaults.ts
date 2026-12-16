@@ -87,7 +87,7 @@ export const DEFAULT_SITE_SETTINGS: SiteSettings = {
   companyName: 'G&BM',
   projectLead: 'Gil e Benedito Massingue',
   location: 'Distrito de Funhalouro, Província de Inhambane, Moçambique',
-  whatsapp: '827473434',
+  whatsapp: '84779960',
   email: 'ebenchume@sapo.mz',
   copyright: '© 2026 echpro, ei — Todos os direitos reservados.',
   storyPt:

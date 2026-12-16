@@ -5,7 +5,7 @@ interface GibLogoProps {
   variant?: 'dark' | 'light';
 }
 
-export const GIB_LOGO_SRC = '/assets/aistudio/image_92e15f64_816b5a54.jpg';
+export const GIB_LOGO_SRC = '/assets/aistudio/logo_GBM_1ee0dbd9.png';
 
 export function GibLogo({ className = 'w-10 h-10', variant = 'dark' }: GibLogoProps) {
   const [imgError, setImgError] = useState(false);
