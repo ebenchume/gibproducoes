@@ -1,4 +1,4 @@
-export type Language = 'pt' | 'en' | 'fr';
+export type Language = 'pt' | 'en' | 'fr' | 'tsw';
 export type Currency = 'MZN' | 'USD' | 'EUR' | 'ZAR';
 
 export type ProductCategory = 'raw' | 'kernel' | 'roasted' | 'byproduct';

@@ -14,6 +14,8 @@ import {
   DEFAULT_PRODUCTS,
   DEFAULT_SITE_SETTINGS,
   HERO_IMAGE,
+  XITSWA_PRODUCTS,
+  XITSWA_STORY,
 } from './data/defaults';
 import { formatCurrencyValue, TRANSLATIONS } from './data/translations';
 import { auth, db } from './lib/firebase';
@@ -264,7 +266,7 @@ export default function App() {
                   aria-label="Selecionar idioma"
                   className="flex items-center gap-1 p-1 bg-stone-100 rounded-lg border border-stone-200"
                 >
-                  {(['pt', 'en', 'fr'] as Language[]).map((l) => (
+                  {(['pt', 'en', 'fr', 'tsw'] as Language[]).map((l) => (
                     <button
                       key={l}
                       type="button"
@@ -275,7 +277,7 @@ export default function App() {
                           : 'text-stone-600 hover:text-stone-900'
                       }`}
                     >
-                      {l.toUpperCase()}
+                      {l === 'tsw' ? 'XITSWUA' : l.toUpperCase()}
                     </button>
                   ))}
                 </div>
@@ -434,6 +436,8 @@ export default function App() {
                     ? settings.storyEn
                     : lang === 'fr'
                     ? settings.storyFr
+                    : lang === 'tsw'
+                    ? XITSWA_STORY
                     : settings.storyPt}
                 </p>
 
@@ -515,9 +519,21 @@ export default function App() {
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {visibleProducts.map((prod) => {
                 const name =
-                  lang === 'en' ? prod.nameEn : lang === 'fr' ? prod.nameFr : prod.namePt;
+                  lang === 'en'
+                    ? prod.nameEn
+                    : lang === 'fr'
+                    ? prod.nameFr
+                    : lang === 'tsw'
+                    ? XITSWA_PRODUCTS[prod.id]?.name ?? prod.namePt
+                    : prod.namePt;
                 const desc =
-                  lang === 'en' ? prod.descEn : lang === 'fr' ? prod.descFr : prod.descPt;
+                  lang === 'en'
+                    ? prod.descEn
+                    : lang === 'fr'
+                    ? prod.descFr
+                    : lang === 'tsw'
+                    ? XITSWA_PRODUCTS[prod.id]?.desc ?? prod.descPt
+                    : prod.descPt;
                 const isBroken = brokenProductIds[prod.id];
 
                 return (

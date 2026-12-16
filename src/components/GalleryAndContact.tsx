@@ -271,9 +271,22 @@ export function GalleryAndContact({
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {filteredGallery.map((item) => {
-              const title = lang === 'en' ? item.titleEn : lang === 'fr' ? item.titleFr : item.titlePt;
+              const title =
+                lang === 'en'
+                  ? item.titleEn
+                  : lang === 'fr'
+                  ? item.titleFr
+                  : lang === 'tsw'
+                  ? item.titleTsw
+                  : item.titlePt;
               const caption =
-                lang === 'en' ? item.captionEn : lang === 'fr' ? item.captionFr : item.captionPt;
+                lang === 'en'
+                  ? item.captionEn
+                  : lang === 'fr'
+                  ? item.captionFr
+                  : lang === 'tsw'
+                  ? item.captionTsw
+                  : item.captionPt;
               const isBroken = brokenImages[item.id];
 
               return (
@@ -351,6 +364,8 @@ export function GalleryAndContact({
                   ? lightboxItem.titleEn
                   : lang === 'fr'
                   ? lightboxItem.titleFr
+                  : lang === 'tsw'
+                  ? lightboxItem.titleTsw
                   : lightboxItem.titlePt}
               </h4>
               <p className="text-sm text-stone-600">
@@ -358,6 +373,8 @@ export function GalleryAndContact({
                   ? lightboxItem.captionEn
                   : lang === 'fr'
                   ? lightboxItem.captionFr
+                  : lang === 'tsw'
+                  ? lightboxItem.captionTsw
                   : lightboxItem.captionPt}
               </p>
             </div>

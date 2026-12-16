@@ -16,9 +16,11 @@ export const GALLERY_ITEMS = [
     titlePt: 'Pomares de Caju de Funhalouro',
     titleEn: 'Funhalouro Cashew Orchards',
     titleFr: 'Vergers d’Anacardiers de Funhalouro',
+    titleTsw: 'Masimu ya Makaju ya Funhalouro',
     captionPt: 'Colheita matinal de caju maduro em propriedades parceiras no distrito de Funhalouro.',
     captionEn: 'Morning harvest of ripe cashew apples across partner farms in Funhalouro District.',
     captionFr: 'Récolte matinale de pommes de cajou mûres dans les vergers partenaires de Funhalouro.',
+    captionTsw: 'Ku tshovela makaju ya ku vupfa nimixo ka masimu ya varimi va Funhalouro.',
     location: 'Funhalouro · Inhambane',
   },
   {
@@ -28,9 +30,11 @@ export const GALLERY_ITEMS = [
     titlePt: 'Secagem Solar em Esteiras',
     titleEn: 'Sun Drying on Woven Mats',
     titleFr: 'Séchage Solaire sur Nattes',
+    titleTsw: 'Ku Omisa Makaju hi Dambo ka Masangu',
     captionPt: 'Redução controlada da humidade abaixo de 8% para preservar o rendimento da amêndoa.',
     captionEn: 'Controlled moisture reduction below 8% to preserve kernel outturn quality.',
     captionFr: 'Réduction contrôlée de l’humidité sous 8% pour préserver le rendement de l’amande.',
+    captionTsw: 'Ku hunguta munyu wa mati ehansi ka 8% ku hlayisa ubombi bya timongo ta kaju.',
     location: 'Tome · Funhalouro',
   },
   {
@@ -40,9 +44,11 @@ export const GALLERY_ITEMS = [
     titlePt: 'Compra Direta aos Produtores',
     titleEn: 'Direct Farmgate Purchasing',
     titleFr: 'Achat Direct aux Producteurs',
+    titleTsw: 'Ku Xava hi Ku Kongoma ka Varimi',
     captionPt: 'Inspeção de calibre e pesagem transparente junto aos agricultores locais.',
     captionEn: 'Transparent kernel outturn inspection and weighing alongside local growers.',
     captionFr: 'Inspection du calibre et pesage transparent avec les agriculteurs locaux.',
+    captionTsw: 'Ku kamba ntikelo ni ku pima ka xikalo xo lulama xikan’we ni varimi va tiko.',
     location: 'Mavume · Funhalouro',
   },
   {
@@ -52,9 +58,11 @@ export const GALLERY_ITEMS = [
     titlePt: 'Seleção e Classificação Industrial',
     titleEn: 'Industrial Grading & Sorting',
     titleFr: 'Triage et Calibrage Industriel',
+    titleTsw: 'Ku Hlawula ni ku Avanyisa ka Timongo',
     captionPt: 'Mesas de inox para classificação rigorosa das amêndoas W180, W240 e W320.',
     captionEn: 'Stainless steel inspection lines grading whole ivory W180, W240, and W320 kernels.',
     captionFr: 'Lignes en acier inoxydable pour le triage rigoureux des grades W180, W240 et W320.',
+    captionTsw: 'Matafula ya ku hlawula timongo ta kaju ta mpimo wa W180, W240 ni W320.',
     location: 'Unidade G&BM · Funhalouro',
   },
   {
@@ -64,9 +72,11 @@ export const GALLERY_ITEMS = [
     titlePt: 'Amêndoa Branca e Torrada Premium',
     titleEn: 'Whole White & Roasted Kernels',
     titleFr: 'Amandes Blanches et Grillées',
+    titleTsw: 'Timongo to Basa ni to Toxa to Saseka',
     captionPt: 'Produto final pronto para retalho nacional, hotelaria e exportação embalada a vácuo.',
     captionEn: 'Finished kernels prepared for domestic retail, hospitality, and vacuum-packed export.',
     captionFr: 'Produit fini prêt pour le commerce national, l’hôtellerie et l’exportation sous vide.',
+    captionTsw: 'Timongo leti longhekileke ku xavisiwa tikweni ni le matikweni ya le handle.',
     location: 'Inhambane · Moçambique',
   },
   {
@@ -76,9 +86,11 @@ export const GALLERY_ITEMS = [
     titlePt: 'Armazém de Exportação em Sacos de Juta',
     titleEn: 'Export Warehouse & Jute Logistics',
     titleFr: 'Entrepôt d’Exportation en Sacs de Jute',
+    titleTsw: 'Xitolo xa Masaka ya 80 kg xa ku Rhumela Handle',
     captionPt: 'Lotes paletizados em sacos de 80 kg prontos para expedição via Maputo e Nacala.',
     captionEn: 'Palletized 80 kg jute lots staged for dispatch via Maputo and Nacala ports.',
     captionFr: 'Lots palettisés en sacs de 80 kg prêts pour l’expédition via Maputo et Nacala.',
+    captionTsw: 'Masaka ya 80 kg ma longhiwile ku famba hi Maputo ni Nacala.',
     location: 'Corredor Logístico Funhalouro–Maputo',
   },
 ];
@@ -87,7 +99,7 @@ export const DEFAULT_SITE_SETTINGS: SiteSettings = {
   companyName: 'G&BM',
   projectLead: 'Gil e Benedito Massingue',
   location: 'Distrito de Funhalouro, Província de Inhambane, Moçambique',
-  whatsapp: '84779960',
+  whatsapp: '847799760',
   email: 'ebenchume@sapo.mz',
   copyright: '© 2026 echpro, ei — Todos os direitos reservados.',
   storyPt:
@@ -99,6 +111,51 @@ export const DEFAULT_SITE_SETTINGS: SiteSettings = {
   fxUsdToMzn: 63.9,
   fxEurToMzn: 69.2,
   fxZarToMzn: 3.55,
+};
+
+export const XITSWA_STORY =
+  'Yi kumeka ka xifundza xa Funhalouro, Inhambane, G&BM (Gil e Benedito Massingue) yi tumbulukile ku hlanganisa ntirho wa masimu ya makaju ya mindyangu ni mabindzu ya namunhla. Hi xava makaju ya mbisi hi ku kongoma ka varimi va Funhalouro hi ku pima ko lulama ni ku hakela xikan’we, hi kamba ku oma ni mpimo wa KOR 48+ hi ku xavisa tikweni ni le matikweni ya le handle.';
+
+export const XITSWA_PRODUCTS: Record<string, { name: string; desc: string }> = {
+  'prod-rcn-massinga': {
+    name: 'Makaju ya Mbisi (RCN Funhalouro)',
+    desc: 'Makaju ma omisiwileko hi dambo ka masangu, ma basisiwile ni ku pakiwa ka masaka ya 80 kg ku xavisiwa ni ku rhumela handle.',
+  },
+  'prod-w180': {
+    name: 'Timongo to Basa ta Kaju W180',
+    desc: 'Timongo ta hombe to saseka leti nga hambanangiki, to tsakisa ni ku pakiwa hi ku hlayiseka ka mabindzu ni mahotela.',
+  },
+  'prod-w240': {
+    name: 'Timongo to Basa ta Kaju W240',
+    desc: 'Mpimo wa le xikarhi lowu rhandziwako ngopfu hi mavhengele, vaxavisi va tikweni ni vadyi va le mahoteleni.',
+  },
+  'prod-w320': {
+    name: 'Timongo to Basa ta Kaju W320',
+    desc: 'Mpimo wa misava hinkwayo lowu rhumeliwako handle ku ya toxiwa ni ku endla swakudya swa xiyimo xa le henhla.',
+  },
+  'prod-roasted-salt': {
+    name: 'Makaju yo Toxa hi Munyu wa Inhambane',
+    desc: 'Timongo leti toxiwileko hi ntamu wa le hansi ni munyu wa lwandle wa Inhambane. Ti longhekile ku dyiwa xikan’we.',
+  },
+  'prod-splits-cnsl': {
+    name: 'Timongo to Pandzeka & Mafurha ya CNSL',
+    desc: 'Timongo to pandzeka leti pfunaka ku endla mabolo, botere ya kaju ni mafurha ya khamba ra kaju ya tifektiri.',
+  },
+};
+
+export const XITSWA_ALERTS: Record<string, { title: string; body: string }> = {
+  'alert-1': {
+    title: 'Nkarhi wo saseka wa ku tshovela ni ku omisa eFunhalouro',
+    body: 'Ku ni dambo ra matimba kusukela 09h00 ku fika 16h00. Ndzulamiso: pfulani makaju ka masangu mambirhi kumbe manharhu hi siku ku fika munyu ehansi ka 8% na ma nga si tisiwa ka xitolo xa G&BM.',
+  },
+  'alert-2': {
+    title: 'Xilemukiso xa mpfula leyi nga naka ka 48 wa tihora',
+    body: 'Hlengeletani makaju na madyambu ma nga si fika 16h30 mi ma veka laha ku omileko ehenhla ka mapulanga. Mi nga cheli makaju ma tsakamako ka masaka ku hlayisa mpimo wa KOR.',
+  },
+  'alert-3': {
+    title: 'Nxavo wuntshwa wo xava ka varimi — Makaju ya KOR 48+',
+    body: 'Xitolo xa G&BM eFunhalouro xi hakela nxavo wa le henhla ni bonasi ka makaju ma basisiwileko, ma omileko ku fika KOR 48+. Xi pfuleka siku ni siku 07h30–17h00.',
+  },
 };
 
 export const DEFAULT_PRODUCTS: Product[] = [
@@ -386,12 +443,15 @@ export const CASHEW_SEASONS = [
     monthsPt: 'Jun – Ago',
     monthsEn: 'Jun – Aug',
     monthsFr: 'Juin – Août',
+    monthsTsw: 'Jun – Ago',
     phasePt: 'Floração e Polinização',
     phaseEn: 'Flowering & Pollination',
     phaseFr: 'Floraison et Pollinisation',
+    phaseTsw: 'Ku Rhumbuka ka Swiluva',
     detailPt: 'Emissão das panículas florais após a estação fresca. Controlo preventivo de oídio e insetos sugadores (Helopeltis).',
     detailEn: 'Emergence of flower panicles after cool dry nights. Preventive monitoring for powdery mildew and Helopeltis bugs.',
     detailFr: 'Apparition des panicules florales. Prévention de l’oïdium et des punaises Helopeltis.',
+    detailTsw: 'Mirhi ya makaju yi humesa swiluva endzhaku ka xirhami. Ku sirhelela switsotswana ni mavabyi ya matluka.',
     humidityIdeal: '55–68%',
     status: 'preparation',
   },
@@ -400,12 +460,15 @@ export const CASHEW_SEASONS = [
     monthsPt: 'Set – Out',
     monthsEn: 'Sep – Oct',
     monthsFr: 'Sept – Oct',
+    monthsTsw: 'Set – Out',
     phasePt: 'Formação do Fruto e Limpeza',
     phaseEn: 'Nut Setting & Orchard Prep',
     phaseFr: 'Nouaison et Préparation',
+    phaseTsw: 'Ku Kula ka Kaju ni Ku Basisa Masimu',
     detailPt: 'Crescimento da castanha e início da maturação do pseudofruto (caju). Limpeza dos pomares e preparação das esteiras.',
     detailEn: 'Nut expansion followed by cashew apple ripening. Clearing orchard floors and preparing drying mats.',
     detailFr: 'Croissance de la noix, nettoyage sous les arbres et préparation des nattes de séchage.',
+    detailTsw: 'Makaju ma kula, ku basisiwa ehansi ka mirhi ni ku longha masangu yo omisa.',
     humidityIdeal: '50–65%',
     status: 'growth',
   },
@@ -414,12 +477,15 @@ export const CASHEW_SEASONS = [
     monthsPt: 'Nov – Jan',
     monthsEn: 'Nov – Jan',
     monthsFr: 'Nov – Janv',
+    monthsTsw: 'Nov – Jan',
     phasePt: 'Colheita Principal e Secagem',
     phaseEn: 'Peak Harvest & Sun Drying',
     phaseFr: 'Récolte Principale & Séchage',
+    phaseTsw: 'Ku Tshovela ni Ku Omisa hi Dambo',
     detailPt: 'Apanha diária da castanha caída no solo, separação do caju e secagem solar de 3 a 5 dias até <8% de humidade.',
     detailEn: 'Daily collection of fallen nuts, apple separation, and 3–5 day sun drying down to <8% moisture.',
     detailFr: 'Ramassage quotidien des noix tombées et séchage solaire pendant 3 à 5 jours (<8% d’humidité).',
+    detailTsw: 'Ku rholela makaju siku ni siku ehansi ka murhi, ku hambanisa ni ku omisa 3–5 wa masiku ehansi ka 8%.',
     humidityIdeal: '< 65%',
     status: 'harvest',
   },
@@ -428,12 +494,15 @@ export const CASHEW_SEASONS = [
     monthsPt: 'Dez – Fev',
     monthsEn: 'Dec – Feb',
     monthsFr: 'Déc – Févr',
+    monthsTsw: 'Dez – Fev',
     phasePt: 'Pico de Compra & Comercialização',
     phaseEn: 'Peak Buying & Trading',
     phaseFr: 'Pic d’Achat & Commercialisation',
+    phaseTsw: 'Nkarhi wa Hombe wo Xava eG&BM',
     detailPt: 'Receção intensiva nos armazéns da G&BM em Funhalouro, teste de corte KOR, pesagem certificada e formação de lotes.',
     detailEn: 'High-volume intake at G&BM Funhalouro warehouses, KOR cutting tests, certified weighing, and export lot assembly.',
     detailFr: 'Réception intensive aux entrepôts G&BM de Funhalouro, test KOR, pesage certifié et constitution des lots.',
+    detailTsw: 'Ku amukeriwa ka makaju ka xitolo xa G&BM eFunhalouro, xikambelo xa KOR ni ku pima ko lulama.',
     humidityIdeal: 'Armazém < 60%',
     status: 'peak',
   },
@@ -442,12 +511,15 @@ export const CASHEW_SEASONS = [
     monthsPt: 'Mar – Mai',
     monthsEn: 'Mar – May',
     monthsFr: 'Mars – Mai',
+    monthsTsw: 'Mar – Mai',
     phasePt: 'Processamento, Torra e Exportação',
     phaseEn: 'Processing, Roasting & Export',
     phaseFr: 'Transformation & Exportation',
+    phaseTsw: 'Ku Pandzela, Ku Toxa ni Ku Rhumela Handle',
     detailPt: 'Descascamento, classificação W180/W240/W320, embalamento a vácuo e embarques pelos portos de Maputo e Nacala.',
     detailEn: 'Shelling, W180/W240/W320 grading, vacuum sealing, and container shipments via Maputo and Nacala.',
     detailFr: 'Décorticage, calibrage W180/W240/W320, mise sous vide et expéditions via Maputo et Nacala.',
+    detailTsw: 'Ku susa khamba, ku hlawula W180/W240/W320, ku paka ni ku rhumela hi swikepe eMaputo ni Nacala.',
     humidityIdeal: 'Controlado',
     status: 'export',
   },
@@ -465,6 +537,7 @@ export const POTENTIAL_MARKETS = [
     notesPt: 'Rede direta com mais de 380 produtores familiares em Funhalouro Sede, Tome, Mavume e Tsenane.',
     notesEn: 'Direct sourcing network across 380+ family growers in Funhalouro Sede, Tome, Mavume, and Tsenane.',
     notesFr: 'Réseau direct avec plus de 380 producteurs familiaux à Funhalouro Sede, Tome, Mavume et Tsenane.',
+    notesTsw: 'Ku tirhisana ni varimi va mindyangu vo tlula 380 eFunhalouro Sede, Tome, Mavume ni Tsenane.',
   },
   {
     id: 'm-2',
@@ -477,6 +550,7 @@ export const POTENTIAL_MARKETS = [
     notesPt: 'Supermercados, pastelarias, cadeias hoteleiras e fábricas de processamento no sul do país.',
     notesEn: 'Supermarkets, bakeries, hospitality groups, and food processors in southern Mozambique.',
     notesFr: 'Supermarchés, pâtisseries, groupes hôteliers et transformateurs du sud du Mozambique.',
+    notesTsw: 'Mavhengele lamakulu, mabakariya, mahotela ni tifektiri ta le dzongeni wa tiko.',
   },
   {
     id: 'm-3',
@@ -489,6 +563,7 @@ export const POTENTIAL_MARKETS = [
     notesPt: 'Maior polo mundial de processamento de caju, com forte procura sazonal entre Dezembro e Abril.',
     notesEn: 'World’s largest cashew processing hub with strong seasonal demand from December through April.',
     notesFr: 'Premier pôle mondial de transformation avec forte demande saisonnière de décembre à avril.',
+    notesTsw: 'Ndlela leyikulu misaveni yo pandzela makaju, yi lavaka makaju hi Dezembro ku fika Abril.',
   },
   {
     id: 'm-4',
@@ -501,6 +576,7 @@ export const POTENTIAL_MARKETS = [
     notesPt: 'Compradores tradicionais da castanha moçambicana devido ao sabor doce e alto rendimento da amêndoa.',
     notesEn: 'Long-standing buyers of Mozambican RCN prized for sweetness and strong kernel recovery.',
     notesFr: 'Acheteurs historiques de la noix mozambicaine reconnue pour sa saveur et son bon rendement.',
+    notesTsw: 'Vaxavi va khale va makaju ya Moçambique lava tsakelaka kunandziha ni ubombi bya timongo.',
   },
   {
     id: 'm-5',
@@ -513,6 +589,7 @@ export const POTENTIAL_MARKETS = [
     notesPt: 'Mercado de alto valor acrescentado para amêndoa descascada, rastreável e com certificação fitossanitária.',
     notesEn: 'High-value destination for traceable, phytosanitary-certified shelled white kernels.',
     notesFr: 'Marché à forte valeur ajoutée pour les amandes décortiquées, traçables et certifiées.',
+    notesTsw: 'Vaxavi va le Europa lava xavaka timongo to basa leti nga ni xitifiketi xa ku basa ni ku hlayiseka.',
   },
   {
     id: 'm-6',
@@ -525,6 +602,7 @@ export const POTENTIAL_MARKETS = [
     notesPt: 'Corredor regional rápido para Joanesburgo e procura premium de calibre W180 em Dubai.',
     notesEn: 'Fast overland corridor to Johannesburg plus premium W180 demand in Dubai hospitality.',
     notesFr: 'Corridor terrestre rapide vers Johannesburg et forte demande premium W180 à Dubaï.',
+    notesTsw: 'Ndlela yo hatlisa ya movha ku ya Joni ni ku rhumela timongo ta W180 eDubai.',
   },
 ];
 

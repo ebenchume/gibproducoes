@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { ArrowRightLeft, Globe2, MapPin, Pause, Play, TrendingDown, TrendingUp } from 'lucide-react';
-import { buildHistoricalSeries, POTENTIAL_MARKETS } from '../data/defaults';
+import { buildHistoricalSeries, POTENTIAL_MARKETS, XITSWA_PRODUCTS } from '../data/defaults';
 import { formatCurrencyValue, TRANSLATIONS } from '../data/translations';
 import { Currency, Language, MarketPrice, Product, SiteSettings } from '../types';
 
@@ -381,7 +381,14 @@ export function MarketSection({
                   >
                     {products.map((p) => (
                       <option key={p.id} value={p.code}>
-                        {p.code} — {lang === 'en' ? p.nameEn : lang === 'fr' ? p.nameFr : p.namePt}
+                        {p.code} —{' '}
+                        {lang === 'en'
+                          ? p.nameEn
+                          : lang === 'fr'
+                          ? p.nameFr
+                          : lang === 'tsw'
+                          ? XITSWA_PRODUCTS[p.id]?.name ?? p.namePt
+                          : p.namePt}
                       </option>
                     ))}
                   </select>
@@ -601,7 +608,13 @@ export function MarketSection({
                     {pm.role} · {pm.demandGrade}
                   </p>
                   <p className="text-sm text-stone-600 leading-relaxed mb-4">
-                    {lang === 'en' ? pm.notesEn : lang === 'fr' ? pm.notesFr : pm.notesPt}
+                    {lang === 'en'
+                      ? pm.notesEn
+                      : lang === 'fr'
+                      ? pm.notesFr
+                      : lang === 'tsw'
+                      ? pm.notesTsw
+                      : pm.notesPt}
                   </p>
                 </div>
                 <div className="pt-3 border-t border-stone-200 flex items-center justify-between text-xs text-stone-500">

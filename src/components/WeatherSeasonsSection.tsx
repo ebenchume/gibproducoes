@@ -9,7 +9,7 @@ import {
   Sun,
   Wind,
 } from 'lucide-react';
-import { CASHEW_SEASONS } from '../data/defaults';
+import { CASHEW_SEASONS, XITSWA_ALERTS } from '../data/defaults';
 import { TRANSLATIONS } from '../data/translations';
 import { FarmerAlert, Language, WeatherForecast } from '../types';
 
@@ -269,17 +269,35 @@ export function WeatherSeasonsSection({ lang, alerts }: WeatherSeasonsSectionPro
                         isPeak ? 'text-amber-300' : 'text-[#B45309]'
                       }`}
                     >
-                      {lang === 'en' ? s.monthsEn : lang === 'fr' ? s.monthsFr : s.monthsPt}
+                      {lang === 'en'
+                        ? s.monthsEn
+                        : lang === 'fr'
+                        ? s.monthsFr
+                        : lang === 'tsw'
+                        ? s.monthsTsw
+                        : s.monthsPt}
                     </div>
                     <h4 className="font-display text-base font-semibold mb-2">
-                      {lang === 'en' ? s.phaseEn : lang === 'fr' ? s.phaseFr : s.phasePt}
+                      {lang === 'en'
+                        ? s.phaseEn
+                        : lang === 'fr'
+                        ? s.phaseFr
+                        : lang === 'tsw'
+                        ? s.phaseTsw
+                        : s.phasePt}
                     </h4>
                     <p
                       className={`text-xs leading-relaxed ${
                         isPeak ? 'text-emerald-100' : 'text-stone-600'
                       }`}
                     >
-                      {lang === 'en' ? s.detailEn : lang === 'fr' ? s.detailFr : s.detailPt}
+                      {lang === 'en'
+                        ? s.detailEn
+                        : lang === 'fr'
+                        ? s.detailFr
+                        : lang === 'tsw'
+                        ? s.detailTsw
+                        : s.detailPt}
                     </p>
                   </div>
                   <div
@@ -362,10 +380,22 @@ export function WeatherSeasonsSection({ lang, alerts }: WeatherSeasonsSectionPro
                       <span className="text-stone-500">{alert.seasonPhase}</span>
                     </div>
                     <h4 className="font-display text-lg font-semibold text-stone-900 mb-2">
-                      {lang === 'en' ? alert.titleEn : lang === 'fr' ? alert.titleFr : alert.titlePt}
+                      {lang === 'en'
+                        ? alert.titleEn
+                        : lang === 'fr'
+                        ? alert.titleFr
+                        : lang === 'tsw'
+                        ? XITSWA_ALERTS[alert.id]?.title ?? alert.titlePt
+                        : alert.titlePt}
                     </h4>
                     <p className="text-sm text-stone-700 leading-relaxed mb-4">
-                      {lang === 'en' ? alert.bodyEn : lang === 'fr' ? alert.bodyFr : alert.bodyPt}
+                      {lang === 'en'
+                        ? alert.bodyEn
+                        : lang === 'fr'
+                        ? alert.bodyFr
+                        : lang === 'tsw'
+                        ? XITSWA_ALERTS[alert.id]?.body ?? alert.bodyPt
+                        : alert.bodyPt}
                     </p>
                   </div>
                   <div className="pt-3 border-t border-stone-200/80 text-xs text-stone-500">

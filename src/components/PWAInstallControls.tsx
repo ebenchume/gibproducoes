@@ -107,6 +107,33 @@ const LABELS: Record<
     close: 'Fermer',
     offline: 'Mode Hors Ligne — Données en cache actives',
   },
+  tsw: {
+    btn: 'Veka App (Android / iOS / PC)',
+    title: 'Veka Aplicativo ya G&BM Kaju',
+    subtitle:
+      'Tirhisa G&BM (Gil e Benedito Massingue) tanihi app ka foni kumbe khompyuta ku vona minxavo hi ku hatlisa ni loko ku nga ri na inthanete.',
+    installNow: 'Veka Sweswi ka Foni',
+    androidTitle: 'Android (Chrome / Edge / Samsung Internet)',
+    androidSteps: [
+      'Cina "Veka Sweswi ka Foni" kumbe pfula menyu (⋮) ka Chrome.',
+      'Hlawula "Instalar aplicativo" kumbe "Adicionar ao ecrã principal".',
+      'Pfumelela ku veka xifaniso xa G&BM ka foni ya wena.',
+    ],
+    iosTitle: 'iPhone & iPad (iOS Safari)',
+    iosSteps: [
+      'Pfula phepha leri ka Safari.',
+      'Cina xifaniso xa ku Avelana (Partilha) ehansi.',
+      'Hlawula "Adicionar ao Ecrã Principal" (Add to Home Screen).',
+    ],
+    ubuntuTitle: 'Ubuntu Linux, Windows & macOS (Chrome / Chromium / Edge)',
+    ubuntuSteps: [
+      'Cina xifaniso xo veka App ka ndlela ya le henhla ya Chrome/Edge.',
+      'Kumbe pfula Menyu (⋮) → "Guardar e partilhar" → "Instalar G&BM".',
+      'Ka Ubuntu, app yi ta huma ka menyu ya khompyuta ya wena.',
+    ],
+    close: 'Pfala',
+    offline: 'Handle ka Inthanete — Mahungu ma hlayisiwile',
+  },
 };
 
 export function PWAInstallButton({ lang, variant = 'hero' }: PWAInstallButtonProps) {
